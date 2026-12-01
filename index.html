@@ -7,7 +7,9 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -16,7 +18,7 @@
 }
 
 :root{
-  --accent:#a9c9df;
+  --accent:#b7cfe0;
 }
 
 body{
@@ -30,6 +32,8 @@ body{
 button,input{
   font:inherit;
 }
+
+/* HEADER */
 
 header{
   padding:22px;
@@ -49,7 +53,7 @@ main{
   padding:25px 20px 70px;
 }
 
-/* 메인 */
+/* HERO */
 
 .hero{
   padding:35px 0 30px;
@@ -72,7 +76,7 @@ main{
   line-height:1.8;
 }
 
-/* 프로필 */
+/* PROFILE */
 
 .profile{
   background:white;
@@ -101,7 +105,7 @@ main{
   border-color:var(--accent);
 }
 
-/* 통계 */
+/* STATS */
 
 .stats{
   display:grid;
@@ -129,7 +133,7 @@ main{
   font-size:11px;
 }
 
-/* 월별 통계 */
+/* MONTH SUMMARY */
 
 .month-summary{
   background:white;
@@ -173,7 +177,7 @@ main{
   color:var(--accent);
 }
 
-/* 공연 목록 */
+/* LIST */
 
 .list-header{
   display:flex;
@@ -208,7 +212,7 @@ main{
   cursor:pointer;
 }
 
-/* 월별 구분 */
+/* MONTH SECTION */
 
 .month-section{
   margin-bottom:25px;
@@ -232,7 +236,7 @@ main{
   color:#999;
 }
 
-/* 일정 */
+/* SCHEDULE */
 
 .schedule-row{
   display:flex;
@@ -291,7 +295,7 @@ main{
   color:var(--accent);
 }
 
-/* 발급 버튼 */
+/* ISSUE BUTTON */
 
 .issue-button{
   width:100%;
@@ -306,9 +310,11 @@ main{
   cursor:pointer;
 }
 
-/* =================================
-   영수증 화면
-================================= */
+.issue-button:active{
+  opacity:.8;
+}
+
+/* RECEIPT SCREEN */
 
 #receiptScreen{
   display:none;
@@ -329,127 +335,143 @@ main{
 }
 
 /* =================================
-   영수증 종이
+   RECEIPT PAPER
 ================================= */
 
 #receiptPaper{
 
   width:100%;
-  max-width:460px;
+  max-width:430px;
+
   margin:0 auto;
 
-  background:#e7a9bd;
+  background:#F8E4EA;
+
   color:#111;
 
-  padding:42px 28px 35px;
+  padding:48px 28px 42px;
 
-  font-family:
-  "Nanum Gothic Coding",
-  "D2Coding",
-  monospace;
-
-  font-size:13px;
-  line-height:1.65;
+  font-family:'IBM Plex Sans KR',sans-serif;
 
   position:relative;
+
   overflow:hidden;
 
-  box-shadow:0 5px 25px rgba(0,0,0,.09);
+  box-shadow:0 8px 30px rgba(0,0,0,.09);
 
-  /* 찢어진 종이 효과 */
+  /* 찢어진 영수증 상하단 */
 
   clip-path:polygon(
 
-    0 14px,
-    2.5% 0,
-    5% 14px,
-    7.5% 0,
-    10% 14px,
-    12.5% 0,
-    15% 14px,
-    17.5% 0,
-    20% 14px,
-    22.5% 0,
-    25% 14px,
-    27.5% 0,
-    30% 14px,
-    32.5% 0,
-    35% 14px,
-    37.5% 0,
-    40% 14px,
-    42.5% 0,
-    45% 14px,
-    47.5% 0,
-    50% 14px,
-    52.5% 0,
-    55% 14px,
-    57.5% 0,
-    60% 14px,
-    62.5% 0,
-    65% 14px,
-    67.5% 0,
-    70% 14px,
-    72.5% 0,
-    75% 14px,
-    77.5% 0,
-    80% 14px,
-    82.5% 0,
-    85% 14px,
-    87.5% 0,
-    90% 14px,
-    92.5% 0,
-    95% 14px,
-    97.5% 0,
-    100% 14px,
+    0 0.8%,
+    2% 0,
+    4% 0.8%,
+    6% 0,
+    8% 0.8%,
+    10% 0,
+    12% 0.8%,
+    14% 0,
+    16% 0.8%,
+    18% 0,
+    20% 0.8%,
+    22% 0,
+    24% 0.8%,
+    26% 0,
+    28% 0.8%,
+    30% 0,
+    32% 0.8%,
+    34% 0,
+    36% 0.8%,
+    38% 0,
+    40% 0.8%,
+    42% 0,
+    44% 0.8%,
+    46% 0,
+    48% 0.8%,
+    50% 0,
+    52% 0.8%,
+    54% 0,
+    56% 0.8%,
+    58% 0,
+    60% 0.8%,
+    62% 0,
+    64% 0.8%,
+    66% 0,
+    68% 0.8%,
+    70% 0,
+    72% 0.8%,
+    74% 0,
+    76% 0.8%,
+    78% 0,
+    80% 0.8%,
+    82% 0,
+    84% 0.8%,
+    86% 0,
+    88% 0.8%,
+    90% 0,
+    92% 0.8%,
+    94% 0,
+    96% 0.8%,
+    98% 0,
+    100% 0.8%,
 
-    100% calc(100% - 14px),
-
-    97.5% 100%,
-    95% calc(100% - 14px),
-    92.5% 100%,
-    90% calc(100% - 14px),
-    87.5% 100%,
-    85% calc(100% - 14px),
-    82.5% 100%,
-    80% calc(100% - 14px),
-    77.5% 100%,
-    75% calc(100% - 14px),
-    72.5% 100%,
-    70% calc(100% - 14px),
-    67.5% 100%,
-    65% calc(100% - 14px),
-    62.5% 100%,
-    60% calc(100% - 14px),
-    57.5% 100%,
-    55% calc(100% - 14px),
-    52.5% 100%,
-    50% calc(100% - 14px),
-    47.5% 100%,
-    45% calc(100% - 14px),
-    42.5% 100%,
-    40% calc(100% - 14px),
-    37.5% 100%,
-    35% calc(100% - 14px),
-    32.5% 100%,
-    30% calc(100% - 14px),
-    27.5% 100%,
-    25% calc(100% - 14px),
-    22.5% 100%,
-    20% calc(100% - 14px),
-    17.5% 100%,
-    15% calc(100% - 14px),
-    12.5% 100%,
-    10% calc(100% - 14px),
-    7.5% 100%,
-    5% calc(100% - 14px),
-    2.5% 100%,
-    0 calc(100% - 14px)
+    100% 99.2%,
+    98% 100%,
+    96% 99.2%,
+    94% 100%,
+    92% 99.2%,
+    90% 100%,
+    88% 99.2%,
+    86% 100%,
+    84% 99.2%,
+    82% 100%,
+    80% 99.2%,
+    78% 100%,
+    76% 99.2%,
+    74% 100%,
+    72% 99.2%,
+    70% 100%,
+    68% 99.2%,
+    66% 100%,
+    64% 99.2%,
+    62% 100%,
+    60% 99.2%,
+    58% 100%,
+    56% 99.2%,
+    54% 100%,
+    52% 99.2%,
+    50% 100%,
+    48% 99.2%,
+    46% 100%,
+    44% 99.2%,
+    42% 100%,
+    40% 99.2%,
+    38% 100%,
+    36% 99.2%,
+    34% 100%,
+    32% 99.2%,
+    30% 100%,
+    28% 99.2%,
+    26% 100%,
+    24% 99.2%,
+    22% 100%,
+    20% 99.2%,
+    18% 100%,
+    16% 99.2%,
+    14% 100%,
+    12% 99.2%,
+    10% 100%,
+    8% 99.2%,
+    6% 100%,
+    4% 99.2%,
+    2% 100%,
+    0 99.2%
 
   );
 
 }
 
-/* 내부 테두리 */
+/* 영수증 사각 테두리 */
 
 #receiptPaper::before{
 
@@ -457,180 +479,188 @@ main{
 
   position:absolute;
 
-  inset:22px 13px;
+  top:18px;
+  left:16px;
+  right:16px;
+  bottom:18px;
 
-  border:1px solid rgba(0,0,0,.35);
+  border:1px solid #111;
 
   pointer-events:none;
 
-  z-index:0;
+  z-index:2;
 
 }
 
-#receiptPaper > *{
-  position:relative;
-  z-index:1;
-}
-
-/* 영수증 글씨 전부 검정 */
+/* 영수증 내부 글씨는 전부 검정 */
 
 #receiptPaper,
 #receiptPaper *{
   color:#111 !important;
-  font-family:
-  "Nanum Gothic Coding",
-  "D2Coding",
-  monospace;
 }
 
-/* 로고 */
+/* RECEIPT CONTENT */
+
+.receipt-content{
+  position:relative;
+  z-index:1;
+}
+
+/* YB LOGO */
+
+.receipt-logo-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:12px;
+}
 
 .receipt-logo{
-  display:block;
-
-  width:115px;
-  max-height:95px;
-
+  width:125px;
+  height:85px;
   object-fit:contain;
-
-  margin:0 auto 15px;
-
   mix-blend-mode:multiply;
 }
 
-/* 메인 타이틀 */
+/* RECEIPT HEADER */
 
-.receipt-main-title{
+.receipt-header{
   text-align:center;
+  line-height:1.7;
+}
 
+.receipt-header .big{
   font-size:23px;
   font-weight:700;
-
   letter-spacing:1px;
-
-  margin:5px 0 9px;
+  margin:5px 0;
 }
 
-.receipt-subtitle{
-  text-align:center;
-  font-size:11px;
-  margin-bottom:25px;
+.receipt-header .sub{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:2px;
 }
 
-/* 구분선 */
+/* DIVIDER */
 
 .receipt-line{
-  border-top:1px dashed rgba(0,0,0,.55);
-  margin:20px 0;
+  border-top:1px dashed #777;
+  margin:22px 0;
 }
 
-/* 날짜 / 이름 */
+/* DATE / NAME */
 
 .receipt-meta{
   font-size:12px;
-  line-height:2.2;
-  margin-top:18px;
+  line-height:2;
 }
 
 .receipt-meta-row{
   display:flex;
   justify-content:space-between;
+  align-items:flex-start;
   gap:12px;
 }
 
-.receipt-meta-row span:first-child{
-  font-weight:400;
+.receipt-meta-row .meta-label{
+  font-weight:500;
+  letter-spacing:.5px;
 }
 
-.receipt-meta-row strong{
-  font-weight:700;
+.receipt-meta-row .meta-value{
   text-align:right;
-  word-break:break-all;
+  font-weight:600;
+  word-break:break-word;
 }
 
-/* 목록 제목 */
+/* ITEM HEADER */
 
-.receipt-list-heading{
+.receipt-columns{
   display:grid;
-
-  grid-template-columns:30px 1fr 48px;
-
-  gap:8px;
-
-  font-size:12px;
-
-  padding-bottom:9px;
-
-  border-bottom:1px dashed rgba(0,0,0,.55);
+  grid-template-columns:25px minmax(0,1fr) 46px;
+  gap:7px;
+  font-size:11px;
+  font-weight:600;
+  padding-bottom:10px;
+  border-bottom:1px dashed #777;
 }
 
-/* 월별 제목 */
+/* MONTH */
 
 .receipt-month{
   text-align:center;
-
-  font-size:12px;
-  font-weight:700;
-
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
   margin:19px 0 8px;
 }
 
-/* 공연 항목 */
+/* RECEIPT ITEM */
 
 .receipt-item{
-
   display:grid;
-
-  grid-template-columns:30px minmax(0,1fr) 48px;
-
-  gap:8px;
+  grid-template-columns:25px minmax(0,1fr) 46px;
+  gap:7px;
 
   padding:9px 0;
 
   font-size:11px;
+  line-height:1.65;
 
-  line-height:1.7;
+  border-bottom:1px dotted #aaa;
 
-  border-bottom:1px dotted rgba(0,0,0,.35);
-
+  align-items:start;
 }
 
 .receipt-item .number{
-  text-align:left;
+  font-weight:500;
 }
 
 .receipt-item .name{
-  word-break:keep-all;
+  font-weight:500;
   overflow-wrap:anywhere;
 }
 
 .receipt-item .date{
   text-align:right;
+  font-weight:500;
   white-space:nowrap;
 }
 
-/* 토탈 */
+/* EMPTY */
+
+.receipt-empty{
+  text-align:center;
+  padding:35px 0;
+  font-size:12px;
+}
+
+/* TOTAL */
 
 .receipt-total{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  margin:23px 0 15px;
+}
 
-  font-size:21px;
+.receipt-total span{
+  font-size:22px;
   font-weight:700;
-
-  margin:20px 0 15px;
+  letter-spacing:-1px;
 }
 
 .receipt-total strong{
-  font-size:22px;
+  font-size:23px;
+  font-weight:700;
 }
 
-/* 하단 통계 */
+/* SUMMARY */
 
 .receipt-summary{
   font-size:12px;
-  line-height:2.3;
+  line-height:2.1;
 }
 
 .receipt-summary-row{
@@ -639,37 +669,25 @@ main{
   gap:10px;
 }
 
+.receipt-summary-row span:first-child{
+  font-weight:400;
+}
+
 .receipt-summary-row strong{
+  font-weight:600;
   text-align:right;
 }
 
-/* 최다 방문 공연 */
-
-.receipt-highlight{
-  margin-top:17px;
-  padding:12px 0;
-
-  border-top:1px dashed rgba(0,0,0,.5);
-  border-bottom:1px dashed rgba(0,0,0,.5);
-}
-
-.receipt-highlight-title{
-  font-weight:700;
-  margin-bottom:5px;
-}
-
-/* 바코드 */
+/* BARCODE */
 
 .receipt-barcode{
-
-  width:100%;
   height:48px;
+  margin:25px 0 8px;
 
-  margin:27px auto 8px;
+  background:repeating-linear-gradient(
 
-  background:
-  repeating-linear-gradient(
     90deg,
+
     #111 0px,
     #111 2px,
     transparent 2px,
@@ -682,50 +700,42 @@ main{
     #111 11px,
     transparent 11px,
     transparent 13px
-  );
 
+  );
 }
 
 .receipt-barcode-number{
   text-align:center;
   font-size:9px;
   letter-spacing:2px;
-  margin-bottom:17px;
+  font-weight:400;
 }
 
-/* 마지막 문구 */
+/* FOOTER */
 
 .receipt-footer{
   text-align:center;
   font-size:11px;
   line-height:2;
-  padding-bottom:10px;
+  margin-top:20px;
 }
 
 .receipt-thanks{
-  font-size:16px;
+  font-size:18px;
   font-weight:700;
-  margin:15px 0;
+  margin:20px 0 10px;
+  letter-spacing:.5px;
 }
 
-/* =================================
-   배경색 선택
-================================= */
+/* COLOR PANEL */
 
 .receipt-color-panel{
-
-  max-width:460px;
-
+  max-width:430px;
   margin:18px auto 0;
-
   padding:20px;
-
   background:white;
-
   border:1px solid #e8e6e1;
-
   border-radius:13px;
-
 }
 
 .receipt-color-panel .label{
@@ -740,53 +750,46 @@ main{
 }
 
 .color-btn{
-
   width:34px;
   height:34px;
-
   border-radius:50%;
-
   border:3px solid white;
-
   outline:1px solid #ddd;
-
   cursor:pointer;
-
   flex:none;
-
 }
 
 .color-btn.on{
   outline:2px solid #333;
 }
 
-/* 색상 */
+/* PASTEL COLORS */
 
-.color-btn[data-color="#e7a9bd"]{
-  background:#e7a9bd;
+.color-btn:nth-child(1){
+  background:#F8E4EA;
 }
 
-.color-btn[data-color="#a8cbb9"]{
-  background:#a8cbb9;
+.color-btn:nth-child(2){
+  background:#E6F1E9;
 }
 
-.color-btn[data-color="#b9acd9"]{
-  background:#b9acd9;
+.color-btn:nth-child(3){
+  background:#EEE9F7;
 }
 
-.color-btn[data-color="#e6d29a"]{
-  background:#e6d29a;
+.color-btn:nth-child(4){
+  background:#FFF4D9;
 }
 
-.color-btn[data-color="#a9c9df"]{
-  background:#a9c9df;
+.color-btn:nth-child(5){
+  background:#E6F0F7;
 }
 
-.color-btn[data-color="#ffffff"]{
-  background:#fff;
+.color-btn:nth-child(6){
+  background:#FFFFFF;
 }
 
-/* 버튼 */
+/* RECEIPT BUTTONS */
 
 .receipt-buttons{
   display:flex;
@@ -811,6 +814,8 @@ main{
   border-color:#222;
 }
 
+/* FOOTER */
+
 footer{
   text-align:center;
   color:#aaa;
@@ -818,7 +823,7 @@ footer{
   padding:35px 10px;
 }
 
-/* 모바일 */
+/* MOBILE */
 
 @media(max-width:380px){
 
@@ -840,7 +845,8 @@ footer{
   }
 
   #receiptPaper{
-    padding:37px 22px 30px;
+    padding-left:24px;
+    padding-right:24px;
   }
 
 }
@@ -856,7 +862,7 @@ footer{
 
 <main>
 
-<!-- 메인 화면 -->
+<!-- MAIN SCREEN -->
 
 <section id="mainScreen">
 
@@ -874,6 +880,8 @@ footer{
 
   </div>
 
+  <!-- PROFILE -->
+
   <div class="profile">
 
     <div class="label">닉네임</div>
@@ -887,7 +895,7 @@ footer{
 
   </div>
 
-  <!-- 통계 -->
+  <!-- STATS -->
 
   <div class="stats">
 
@@ -908,7 +916,7 @@ footer{
 
   </div>
 
-  <!-- 월별 방문 -->
+  <!-- MONTHLY VISITS -->
 
   <div class="month-summary">
 
@@ -920,7 +928,7 @@ footer{
 
   </div>
 
-  <!-- 공연 목록 -->
+  <!-- VISIT LIST -->
 
   <div class="list-header">
 
@@ -940,14 +948,17 @@ footer{
 
   <div id="scheduleList"></div>
 
-  <button class="issue-button" id="issueButton">
-    MY RECEIPT 발급하기 →
+  <button
+    class="issue-button"
+    id="issueButton"
+  >
+    2026 YB RECAP 발급하기 →
   </button>
 
 </section>
 
 
-<!-- 영수증 화면 -->
+<!-- RECEIPT SCREEN -->
 
 <section id="receiptScreen">
 
@@ -964,7 +975,7 @@ footer{
   <div id="receiptPaper"></div>
 
 
-  <!-- 배경색 -->
+  <!-- COLOR SELECT -->
 
   <div class="receipt-color-panel">
 
@@ -974,29 +985,41 @@ footer{
 
     <div class="colors">
 
-      <button class="color-btn"
-        data-color="#e7a9bd"
-        aria-label="핑크"></button>
+      <button
+        class="color-btn"
+        data-color="#F8E4EA"
+        aria-label="핑크"
+      ></button>
 
-      <button class="color-btn"
-        data-color="#a8cbb9"
-        aria-label="민트"></button>
+      <button
+        class="color-btn"
+        data-color="#E6F1E9"
+        aria-label="민트"
+      ></button>
 
-      <button class="color-btn"
-        data-color="#b9acd9"
-        aria-label="라벤더"></button>
+      <button
+        class="color-btn"
+        data-color="#EEE9F7"
+        aria-label="라벤더"
+      ></button>
 
-      <button class="color-btn"
-        data-color="#e6d29a"
-        aria-label="옐로"></button>
+      <button
+        class="color-btn"
+        data-color="#FFF4D9"
+        aria-label="옐로"
+      ></button>
 
-      <button class="color-btn"
-        data-color="#a9c9df"
-        aria-label="블루"></button>
+      <button
+        class="color-btn"
+        data-color="#E6F0F7"
+        aria-label="블루"
+      ></button>
 
-      <button class="color-btn"
-        data-color="#ffffff"
-        aria-label="화이트"></button>
+      <button
+        class="color-btn"
+        data-color="#FFFFFF"
+        aria-label="화이트"
+      ></button>
 
     </div>
 
@@ -1156,7 +1179,7 @@ const schedules = [
 
 
 /* =================================
-   저장 데이터
+   STORAGE
 ================================= */
 
 const STORAGE_KEY="yb_receipt_2026";
@@ -1179,15 +1202,35 @@ let attendance=new Set(
   savedData.attendance || []
 );
 
+
+/* 이전 색상 자동 변환 */
+
+const legacyColorMap={
+
+  "#e7a9bd":"#F8E4EA",
+  "#a8cbb9":"#E6F1E9",
+  "#b9acd9":"#EEE9F7",
+  "#e6d29a":"#FFF4D9",
+  "#a9c9df":"#E6F0F7"
+
+};
+
+const oldColor=
+  savedData.color?.toLowerCase();
+
 let selectedColor=
-  savedData.color || "#e7a9bd";
+
+  legacyColorMap[oldColor]
+  || savedData.color
+  || "#F8E4EA";
+
 
 const nickname=document.getElementById("nickname");
 
 nickname.value=savedData.nickname || "";
 
 
-/* 날짜 정렬 */
+/* DATE SORT */
 
 schedules.sort((a,b)=>
   a[0].localeCompare(b[0])
@@ -1197,16 +1240,20 @@ schedules.sort((a,b)=>
 /* ID */
 
 function getKey(x){
+
   return x[0]+"|"+x[1];
+
 }
 
 
-/* 저장 */
+/* SAVE */
 
 function save(){
 
   localStorage.setItem(
+
     STORAGE_KEY,
+
     JSON.stringify({
 
       nickname:nickname.value,
@@ -1214,20 +1261,22 @@ function save(){
       attendance:[...attendance]
 
     })
+
   );
 
 }
 
 
 /* =================================
-   배경색 설정
+   COLOR
 ================================= */
 
 function setColor(color){
 
   selectedColor=color;
 
-  const paper=document.getElementById("receiptPaper");
+  const paper=
+    document.getElementById("receiptPaper");
 
   paper.style.backgroundColor=color;
 
@@ -1235,8 +1284,12 @@ function setColor(color){
     .forEach(btn=>{
 
       btn.classList.toggle(
+
         "on",
-        btn.dataset.color===color
+
+        btn.dataset.color.toLowerCase()
+        ===color.toLowerCase()
+
       );
 
     });
@@ -1259,7 +1312,7 @@ document.querySelectorAll(".color-btn")
 
 
 /* =================================
-   월별 통계
+   MONTH STATS
 ================================= */
 
 function getMonthVisits(month){
@@ -1267,7 +1320,9 @@ function getMonthVisits(month){
   return schedules.filter(x=>
 
     Number(x[0].slice(5,7))===month
+
     &&
+
     attendance.has(getKey(x))
 
   ).length;
@@ -1277,7 +1332,8 @@ function getMonthVisits(month){
 
 function renderMonthStats(){
 
-  const grid=document.getElementById("monthGrid");
+  const grid=
+    document.getElementById("monthGrid");
 
   grid.innerHTML="";
 
@@ -1303,7 +1359,7 @@ function renderMonthStats(){
 
 
 /* =================================
-   공연 목록
+   SCHEDULE LIST
 ================================= */
 
 function renderSchedules(){
@@ -1316,13 +1372,17 @@ function renderSchedules(){
   for(let m=1;m<=12;m++){
 
     const items=schedules.filter(x=>
+
       Number(x[0].slice(5,7))===m
+
     );
 
     if(items.length===0)continue;
 
     const visited=items.filter(x=>
+
       attendance.has(getKey(x))
+
     ).length;
 
     let html=`
@@ -1356,18 +1416,27 @@ function renderSchedules(){
         <label class="schedule-row">
 
           <input
+
             type="checkbox"
+
             class="visit-check"
+
             data-key="${encodeURIComponent(key)}"
+
             ${checked?"checked":""}
+
           >
 
           <span class="schedule-date">
+
             ${String(m).padStart(2,"0")}.${day}
+
           </span>
 
           <span class="schedule-name">
+
             ${x[1]}
+
           </span>
 
         </label>
@@ -1382,6 +1451,8 @@ function renderSchedules(){
 
   }
 
+
+  /* CHECK EVENT */
 
   document.querySelectorAll(".visit-check")
     .forEach(input=>{
@@ -1414,7 +1485,7 @@ function renderSchedules(){
 
 
 /* =================================
-   전체 통계
+   MAIN STATS
 ================================= */
 
 function render(){
@@ -1428,7 +1499,9 @@ function render(){
   const activeMonths=new Set(
 
     schedules
+
       .filter(x=>attendance.has(getKey(x)))
+
       .map(x=>x[0].slice(5,7))
 
   );
@@ -1444,7 +1517,7 @@ function render(){
 
 
 /* =================================
-   전체 선택 / 해제
+   SELECT ALL / CLEAR
 ================================= */
 
 document.getElementById("selectAll")
@@ -1473,13 +1546,13 @@ document.getElementById("clearAll")
 });
 
 
-/* 닉네임 저장 */
+/* NICKNAME */
 
 nickname.addEventListener("input",save);
 
 
 /* =================================
-   HTML 특수문자 처리
+   HTML ESCAPE
 ================================= */
 
 function escapeHTML(value){
@@ -1498,55 +1571,70 @@ function escapeHTML(value){
 
 
 /* =================================
-   발급 날짜
+   CURRENT DATE
 ================================= */
 
-function getIssueDate(){
+function getCurrentDate(){
 
-  const now=new Date();
+  const parts=new Intl.DateTimeFormat(
 
-  const date=new Intl.DateTimeFormat(
-    "sv-SE",
+    "en-GB",
+
     {
+
       timeZone:"Asia/Seoul",
+
       year:"numeric",
       month:"2-digit",
-      day:"2-digit"
-    }
-  ).format(now);
+      day:"2-digit",
 
-  const time=new Intl.DateTimeFormat(
-    "ko-KR",
-    {
-      timeZone:"Asia/Seoul",
       hour:"2-digit",
       minute:"2-digit",
-      hourCycle:"h23"
-    }
-  ).format(now);
 
-  return date.replace(/-/g,".")+" "+time;
+      hourCycle:"h23"
+
+    }
+
+  ).formatToParts(new Date());
+
+  const get=type=>
+    parts.find(x=>x.type===type).value;
+
+  return (
+
+    `${get("year")}-${get("month")}-${get("day")}`
+
+    +
+
+    ` ${get("hour")}:${get("minute")}`
+
+  );
 
 }
 
 
 /* =================================
-   영수증 발급
+   RECEIPT
 ================================= */
 
 function makeReceipt(){
 
   const selected=schedules.filter(x=>
+
     attendance.has(getKey(x))
+
   );
 
   const nicknameText=
-    escapeHTML(nickname.value.trim());
 
-  const receipt=document.getElementById("receiptPaper");
+    escapeHTML(nickname.value.trim() || "-");
 
 
-  /* 최다 방문 월 */
+  const receipt=
+    document.getElementById("receiptPaper");
+
+
+  /* MONTH COUNTS */
 
   const monthCounts={};
 
@@ -1560,7 +1648,10 @@ function makeReceipt(){
   });
 
 
+  /* MOST VISITED MONTH */
+
   let mostMonth="-";
+
   let mostCount=0;
 
   Object.entries(monthCounts).forEach(([m,c])=>{
@@ -1576,96 +1667,120 @@ function makeReceipt(){
   });
 
 
-  /* 첫 번째 / 마지막 공연 */
+  /* FIRST / LAST LIVE */
 
-  const firstDate=
-    selected.length
-      ? selected[0][0].slice(5)
-      : "-";
+  const firstLive=
+    selected.length>0
+    ? selected[0][0].slice(5)
+    : "-";
 
-  const lastDate=
-    selected.length
-      ? selected[selected.length-1][0].slice(5)
-      : "-";
+  const lastLive=
+    selected.length>0
+    ? selected[selected.length-1][0].slice(5)
+    : "-";
 
 
-  /* 영수증 시작 */
+  /* CURRENT DATE */
+
+  const issueDate=getCurrentDate();
+
+
+  /* RECEIPT START */
 
   let html=`
 
-    <!-- YB 로고 -->
+    <div class="receipt-content">
 
-    <img
-      src="./yb-logo.png"
-      class="receipt-logo"
-      alt="YB LOGO"
-      onerror="this.style.display='none'"
-    >
+      <!-- YB LOGO -->
 
+      <div class="receipt-logo-wrap">
 
-    <!-- 메인 타이틀 -->
+        <img
 
-    <div class="receipt-main-title">
-      2026 YB RECAP
-    </div>
+          src="yb-logo.png"
 
-    <div class="receipt-subtitle">
-      ★ YOUR 2026 LIVE RECORD ★
-    </div>
+          class="receipt-logo"
 
+          alt="YB LOGO"
 
-    <div class="receipt-line"></div>
+          onerror="this.style.display='none'"
 
-
-    <!-- 날짜 / 이름 -->
-
-    <div class="receipt-meta">
-
-      <div class="receipt-meta-row">
-
-        <span>DATE</span>
-
-        <strong>
-          ${getIssueDate()}
-        </strong>
+        >
 
       </div>
 
-      <div class="receipt-meta-row">
 
-        <span>NAME</span>
+      <!-- TITLE -->
 
-        <strong>
-          ${nicknameText || "-"}
-        </strong>
+      <div class="receipt-header">
+
+        <div class="big">
+          2026 YB RECAP
+        </div>
+
+        <div class="sub">
+          LIVE PERFORMANCE ARCHIVE
+        </div>
 
       </div>
 
-    </div>
+
+      <div class="receipt-line"></div>
 
 
-    <div class="receipt-line"></div>
+      <!-- DATE / NAME -->
+
+      <div class="receipt-meta">
+
+        <div class="receipt-meta-row">
+
+          <span class="meta-label">
+            DATE
+          </span>
+
+          <span class="meta-value">
+            ${issueDate}
+          </span>
+
+        </div>
+
+        <div class="receipt-meta-row">
+
+          <span class="meta-label">
+            NAME
+          </span>
+
+          <span class="meta-value">
+            ${nicknameText}
+          </span>
+
+        </div>
+
+      </div>
 
 
-    <!-- 공연 목록 헤더 -->
+      <div class="receipt-line"></div>
 
-    <div class="receipt-list-heading">
 
-      <span>NO</span>
+      <!-- ITEM HEADER -->
 
-      <span>ITEM</span>
+      <div class="receipt-columns">
 
-      <span style="text-align:right">
-        DATE
-      </span>
+        <span>NO</span>
 
-    </div>
+        <span>LIVE</span>
+
+        <span style="text-align:right">
+          DATE
+        </span>
+
+      </div>
 
   `;
 
 
   /* =================================
-     월별 공연 목록
+     MONTHLY LIVE LIST
   ================================= */
 
   let itemNumber=0;
@@ -1673,7 +1788,9 @@ function makeReceipt(){
   for(let m=1;m<=12;m++){
 
     const items=selected.filter(x=>
+
       Number(x[0].slice(5,7))===m
+
     );
 
     if(items.length===0)continue;
@@ -1699,15 +1816,21 @@ function makeReceipt(){
         <div class="receipt-item">
 
           <span class="number">
+
             ${String(itemNumber).padStart(2,"0")}
+
           </span>
 
           <span class="name">
+
             ${escapeHTML(x[1])}
+
           </span>
 
           <span class="date">
+
             ${x[0].slice(5)}
+
           </span>
 
         </div>
@@ -1719,17 +1842,13 @@ function makeReceipt(){
   }
 
 
-  /* 체크한 공연이 없는 경우 */
+  /* EMPTY */
 
   if(selected.length===0){
 
     html+=`
 
-      <div style="
-        text-align:center;
-        padding:35px 0;
-        font-size:12px;
-      ">
+      <div class="receipt-empty">
 
         아직 체크한 공연이 없습니다.
 
@@ -1741,102 +1860,100 @@ function makeReceipt(){
 
 
   /* =================================
-     하단 요약
+     TOTAL
   ================================= */
 
   html+=`
 
-    <div class="receipt-line"></div>
+      <div class="receipt-line"></div>
 
 
-    <!-- TOTAL LIVE -->
+      <div class="receipt-total">
 
-    <div class="receipt-total">
-
-      <span>TOTAL</span>
-
-      <strong>
-        ${selected.length} LIVE
-      </strong>
-
-    </div>
-
-
-    <div class="receipt-line"></div>
-
-
-    <!-- 공연 통계 -->
-
-    <div class="receipt-summary">
-
-      <div class="receipt-summary-row">
-
-        <span>첫 번째 공연</span>
-
-        <strong>${firstDate}</strong>
-
-      </div>
-
-      <div class="receipt-summary-row">
-
-        <span>마지막 공연</span>
-
-        <strong>${lastDate}</strong>
-
-      </div>
-
-      <div class="receipt-summary-row">
-
-        <span>가장 많이 만난 달</span>
+        <span>TOTAL</span>
 
         <strong>
-          ${mostMonth==="-"?"-":mostMonth+"월"}
+          ${selected.length} LIVE
         </strong>
 
       </div>
 
-      <div class="receipt-summary-row">
 
-        <span>최다 방문 횟수</span>
+      <div class="receipt-line"></div>
 
-        <strong>
-          ${mostCount}회
-        </strong>
+
+      <!-- SUMMARY -->
+
+      <div class="receipt-summary">
+
+        <div class="receipt-summary-row">
+
+          <span>첫 번째 LIVE</span>
+
+          <strong>
+            ${firstLive}
+          </strong>
+
+        </div>
+
+
+        <div class="receipt-summary-row">
+
+          <span>마지막 LIVE</span>
+
+          <strong>
+            ${lastLive}
+          </strong>
+
+        </div>
+
+
+        <div class="receipt-summary-row">
+
+          <span>가장 많이 만난 달</span>
+
+          <strong>
+
+            ${mostMonth==="-"?"-":mostMonth+"월 ("+mostCount+"회)"}
+
+          </strong>
+
+        </div>
 
       </div>
 
-    </div>
+
+      <div class="receipt-line"></div>
 
 
-    <div class="receipt-line"></div>
+      <!-- BARCODE -->
 
+      <div class="receipt-barcode"></div>
 
-    <!-- 바코드 -->
+      <div class="receipt-barcode-number">
 
-    <div class="receipt-barcode"></div>
-
-    <div class="receipt-barcode-number">
-
-      2026 YB RECAP LIVE RECORD
-
-    </div>
-
-
-    <!-- 마지막 문구 -->
-
-    <div class="receipt-footer">
-
-      <div class="receipt-thanks">
-
-        THANK YOU, YB!
+        2026 YB RECAP LIVE ARCHIVE
 
       </div>
 
-      2026.01 — 2026.12
 
-      <br><br>
+      <!-- FOOTER -->
 
-      UNOFFICIAL FAN RECEIPT
+      <div class="receipt-footer">
+
+        <div class="receipt-thanks">
+
+          THANK YOU, YB!
+
+        </div>
+
+        2026.01 — 2026.12
+
+        <br><br>
+
+        UNOFFICIAL FAN RECEIPT
+
+      </div>
 
     </div>
 
@@ -1851,7 +1968,7 @@ function makeReceipt(){
 
 
 /* =================================
-   발급 버튼
+   ISSUE BUTTON
 ================================= */
 
 document.getElementById("issueButton")
@@ -1871,7 +1988,7 @@ document.getElementById("issueButton")
 
 
 /* =================================
-   돌아가기
+   BACK BUTTON
 ================================= */
 
 document.getElementById("backButton")
@@ -1889,13 +2006,15 @@ document.getElementById("backButton")
 
 
 /* =================================
-   PNG 저장
+   PNG SAVE
 ================================= */
 
 document.getElementById("saveButton")
 .addEventListener("click",async()=>{
 
-  const paper=document.getElementById("receiptPaper");
+  const paper=
+    document.getElementById("receiptPaper");
+
 
   if(typeof html2canvas==="undefined"){
 
@@ -1905,7 +2024,42 @@ document.getElementById("saveButton")
 
   }
 
+
   try{
+
+    /* FONT LOAD */
+
+    if(document.fonts){
+
+      await document.fonts.ready;
+
+    }
+
+
+    /* IMAGE LOAD */
+
+    const images=paper.querySelectorAll("img");
+
+    await Promise.all(
+
+      [...images].map(img=>{
+
+        if(img.complete)return Promise.resolve();
+
+        return new Promise(resolve=>{
+
+          img.onload=resolve;
+
+          img.onerror=resolve;
+
+        });
+
+      })
+
+    );
+
+
+    /* CANVAS */
 
     const canvas=await html2canvas(paper,{
 
@@ -1920,22 +2074,28 @@ document.getElementById("saveButton")
     });
 
 
+    /* DOWNLOAD */
+
     const link=document.createElement("a");
 
     const name=
-      nickname.value.trim() || "MY_YB";
 
-    const safeName=name.replace(
-      /[\\/:*?"<>|]/g,
-      "_"
-    );
+      nickname.value.trim()
+
+      .replace(/[\\/:*?"<>|]/g,"_")
+
+      || "MY_YB";
+
 
     link.download=
-      `2026_${safeName}_YB_RECEIPT.png`;
+
+      `2026_${name}_YB_RECAP.png`;
+
 
     link.href=canvas.toDataURL("image/png");
 
     link.click();
+
 
   }catch(e){
 
@@ -1949,14 +2109,15 @@ document.getElementById("saveButton")
 
 
 /* =================================
-   시작
+   START
 ================================= */
 
-/* 저장된 색상 복원 */
+/* RESTORE COLOR */
 
 setColor(selectedColor);
 
-/* 통계 및 공연 목록 */
+
+/* RENDER */
 
 render();
 
