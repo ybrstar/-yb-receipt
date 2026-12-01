@@ -1020,7 +1020,89 @@ footer{
   }
 
 }
+/* =========================
+   영수증 폰트 사이즈 최종 조정
+   ========================= */
 
+#receiptPaper .receipt-main-title{
+  font-size:24px;
+  letter-spacing:.5px;
+}
+
+#receiptPaper .receipt-subtitle{
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+#receiptPaper .receipt-info{
+  font-size:12px;
+  line-height:2.6;
+}
+
+#receiptPaper .receipt-list-head{
+  font-size:12px;
+  padding:10px 0;
+}
+
+#receiptPaper .receipt-month{
+  font-size:13px;
+  margin:32px 0 15px;
+}
+
+#receiptPaper .receipt-item{
+  font-size:11.5px;
+  line-height:1.7;
+  padding:12px 0;
+}
+
+#receiptPaper .receipt-empty{
+  font-size:11.5px;
+}
+
+#receiptPaper .receipt-total{
+  font-size:19px;
+  margin:22px 0 13px;
+}
+
+#receiptPaper .receipt-total strong{
+  font-size:19px;
+}
+
+#receiptPaper .receipt-summary-row{
+  font-size:11.5px;
+  line-height:2.5;
+}
+
+#receiptPaper .receipt-footer{
+  font-size:10.5px;
+}
+
+#receiptPaper .receipt-thanks{
+  font-size:17px;
+}
+
+#receiptPaper .receipt-barcode-number{
+  font-size:9px;
+}
+
+
+/* 작은 화면에서도 폰트 크기 유지 */
+
+@media(max-width:380px){
+
+  #receiptPaper .receipt-main-title{
+    font-size:22px;
+  }
+
+  #receiptPaper .receipt-item{
+    font-size:11px;
+  }
+
+  #receiptPaper .receipt-list-head{
+    font-size:11px;
+  }
+
+}
 </style>
 </head>
 
