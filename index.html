@@ -810,6 +810,42 @@ main{
   font-weight:500;
 
 }
+  /* 영수증 하단 바코드 */
+
+.receipt-barcode{
+  width:190px;
+  height:48px;
+  margin:25px auto 8px;
+
+  background:repeating-linear-gradient(
+    90deg,
+    #111 0px,
+    #111 2px,
+    transparent 2px,
+    transparent 4px,
+    #111 4px,
+    #111 5px,
+    transparent 5px,
+    transparent 8px,
+    #111 8px,
+    #111 12px,
+    transparent 12px,
+    transparent 14px,
+    #111 14px,
+    #111 15px,
+    transparent 15px,
+    transparent 18px
+  );
+}
+
+.receipt-barcode-number{
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  text-align:center;
+  margin-bottom:10px;
+  color:#222;
+}
 
 .receipt-thanks{
 
@@ -1310,21 +1346,15 @@ const schedules = [
   ["2026.05.31","곡성 장미축제 폐막 공연"],
 
   ["2026.06.01","국립순천대학교 축제"],
-  ["2026.06.04","Your Not Alone 더브릿지 10주년 콘서트 (윤도현)"],
   ["2026.06.13","수원 화성 헤리티지 콘서트"],
-  ["2026.06.25","박태희의 음악일기 (윤허안)"],
-
-  ["2026.07.03","2026 삼다콘서트 (윤허안)"],
-  ["2026.07.04","강정마을 생태축제 Feat. 성난고래의 노래 환경콘서트 (윤허안)"],
+  
   ["2026.07.25","삼척 비치 썸 페스티벌"],
 
   ["2026.08.07","SoundPlanet BOOST in 보령"],
   ["2026.08.08","설봉산 별빛축제"],
   ["2026.08.14","공주 야밤 맥주축제"],
-  ["2026.08.15","2026 815런 (윤도현)"],
   ["2026.08.16","JUMF"],
   ["2026.08.22","송도맥주축제"],
-  ["2026.08.28","제4회 장항 맥문동 꽃축제 (윤허안)"],
   ["2026.08.29","의성 썸머 뮤직 페스타"],
 
   ["2026.09.03","천안 K-컬처박람회"],
@@ -1348,7 +1378,6 @@ const schedules = [
   ["2026.10.07","광주 추억의 충장축제"],
   ["2026.10.09","2026 GHOST Festival"],
   ["2026.10.11","장성 황룡강 가을꽃축제"],
-  ["2026.10.15","영동난계국악축제 (윤허안)"],
   ["2026.10.17","NOL Festival"],
   ["2026.10.24","안동 Run&Music Festival"],
   ["2026.10.28","백석대학교 축제"],
@@ -1361,9 +1390,7 @@ const schedules = [
   ["2026.11.12","대구대학교 축제"],
   ["2026.11.14","거제 오션하모니"],
   ["2026.11.21","KT 위즈 팬페스티벌"],
-  ["2026.11.24","중소기업융합대전"],
 
-  ["2026.12.05","윤도현 첫 팬미팅 Lobby55"],
   ["2026.12.19","Hero Rock Festival"]
 
 ];
@@ -2076,20 +2103,23 @@ function makeReceipt(){
 
     <div class="receipt-footer">
 
-      <div class="receipt-thanks">
+  <div class="receipt-thanks">
+    THANK YOU, YB!
+  </div>
 
-        THANK YOU, YB!
+  2026.01 — 2026.12
 
-      </div>
+  <br><br>
 
+  UNOFFICIAL FAN RECEIPT
 
-      2026.01 — 2026.12
+  <div class="receipt-barcode"></div>
 
-      <br><br>
+  <div class="receipt-barcode-number">
+    2026 YB RECAP
+  </div>
 
-      UNOFFICIAL FAN RECEIPT
-
-    </div>
+</div>
 
   `;
 
