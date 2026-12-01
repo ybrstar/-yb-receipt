@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026 MY YB RECEIPT</title>
+<title>2026 YB RECAP</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 
 :root{
-  --accent:#e7a9bd;
+  --accent:#a9c9df;
 }
 
 body{
@@ -42,12 +42,6 @@ main{
 
 .hero{
   padding:35px 0 30px;
-}
-
-.hero small{
-  color:#999;
-  font-size:12px;
-  letter-spacing:2px;
 }
 
 .hero h1{
@@ -93,33 +87,6 @@ main{
 .nickname:focus{
   border-color:var(--accent);
 }
-
-/* 컬러 */
-
-.colors{
-  display:flex;
-  gap:13px;
-  margin-top:18px;
-}
-
-.color-btn{
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  border:3px solid white;
-  outline:1px solid #ddd;
-  cursor:pointer;
-}
-
-.color-btn.on{
-  outline:2px solid #333;
-}
-
-.color-btn:nth-child(1){background:#e7a9bd}
-.color-btn:nth-child(2){background:#a8cbb9}
-.color-btn:nth-child(3){background:#b9acd9}
-.color-btn:nth-child(4){background:#e6d29a}
-.color-btn:nth-child(5){background:#a9c9df}
 
 /* 통계 */
 
@@ -356,7 +323,7 @@ main{
   width:100%;
   max-width:430px;
   margin:0 auto;
-  background:#fff;
+  background:#e7a9bd;
   color:#222;
   padding:35px 25px;
   font-family:"Courier New","Noto Sans KR",monospace;
@@ -419,7 +386,7 @@ main{
   padding:9px 0;
   font-size:11px;
   line-height:1.6;
-  border-bottom:1px dotted #ddd;
+  border-bottom:1px dotted #999;
 }
 
 .receipt-item .date{
@@ -444,6 +411,47 @@ main{
   color:var(--accent);
   margin:28px 0;
 }
+
+/* 영수증 배경 컬러 선택 */
+
+.receipt-color-panel{
+  max-width:430px;
+  margin:18px auto 0;
+  padding:20px;
+  background:white;
+  border:1px solid #e8e6e1;
+  border-radius:13px;
+}
+
+.receipt-color-panel .label{
+  margin-bottom:16px;
+}
+
+.colors{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.color-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:3px solid white;
+  outline:1px solid #ddd;
+  cursor:pointer;
+  flex:none;
+}
+
+.color-btn.on{
+  outline:2px solid #333;
+}
+
+.color-btn:nth-child(1){background:#e7a9bd}
+.color-btn:nth-child(2){background:#a8cbb9}
+.color-btn:nth-child(3){background:#b9acd9}
+.color-btn:nth-child(4){background:#e6d29a}
+.color-btn:nth-child(5){background:#a9c9df}
 
 /* 영수증 버튼 */
 
@@ -478,8 +486,22 @@ footer{
 }
 
 @media(max-width:380px){
+
   .hero h1{font-size:32px}
-  .month-grid{grid-template-columns:repeat(3,1fr)}
+
+  .month-grid{
+    grid-template-columns:repeat(3,1fr)
+  }
+
+  .colors{
+    gap:12px;
+  }
+
+  .color-btn{
+    width:31px;
+    height:31px;
+  }
+
 }
 </style>
 </head>
@@ -487,7 +509,7 @@ footer{
 <body>
 
 <header>
-  2026 <span>MY YB</span> RECEIPT
+  2026 <span>YB</span> RECAP
 </header>
 
 <main>
@@ -497,24 +519,24 @@ footer{
 <section id="mainScreen">
 
   <div class="hero">
-    <small>MY 2026 FAN LIFE</small>
 
     <h1>
-      MY YB<br>
-      <span>YEARLY RECEIPT.</span>
+      2026 YB<br>
+      <span>RECAP</span>
     </h1>
 
     <p>
       2026년의 공연 기록을 모아<br>
       나만의 연말 영수증을 만들어 보세요.
     </p>
+
   </div>
 
-  <!-- 닉네임 및 색상 -->
+  <!-- 닉네임 -->
 
   <div class="profile">
 
-    <div class="label">MY NICKNAME</div>
+    <div class="label">닉네임</div>
 
     <input
       id="nickname"
@@ -522,29 +544,6 @@ footer{
       placeholder="닉네임을 입력하세요"
       maxlength="20"
     >
-
-    <div class="label" style="margin-top:22px">
-      RECEIPT COLOR
-    </div>
-
-    <div class="colors">
-
-      <button class="color-btn on"
-        data-color="#e7a9bd"></button>
-
-      <button class="color-btn"
-        data-color="#a8cbb9"></button>
-
-      <button class="color-btn"
-        data-color="#b9acd9"></button>
-
-      <button class="color-btn"
-        data-color="#e6d29a"></button>
-
-      <button class="color-btn"
-        data-color="#a9c9df"></button>
-
-    </div>
 
   </div>
 
@@ -625,11 +624,53 @@ footer{
 
   </div>
 
-  <div id="receiptPaper">
+  <div id="receiptPaper"></div>
 
-    <!-- JS 생성 -->
+
+  <!-- 영수증 배경색 변경 -->
+
+  <div class="receipt-color-panel">
+
+    <div class="label">
+      영수증 배경색
+    </div>
+
+    <div class="colors">
+
+      <button
+        class="color-btn"
+        data-color="#e7a9bd"
+        aria-label="핑크"
+      ></button>
+
+      <button
+        class="color-btn"
+        data-color="#a8cbb9"
+        aria-label="민트"
+      ></button>
+
+      <button
+        class="color-btn"
+        data-color="#b9acd9"
+        aria-label="라벤더"
+      ></button>
+
+      <button
+        class="color-btn"
+        data-color="#e6d29a"
+        aria-label="옐로"
+      ></button>
+
+      <button
+        class="color-btn"
+        data-color="#a9c9df"
+        aria-label="블루"
+      ></button>
+
+    </div>
 
   </div>
+
 
   <div class="receipt-buttons">
 
@@ -656,7 +697,6 @@ footer{
 
 /* =================================
    공연 데이터
-   날짜와 공연명만 사용
    ================================= */
 
 const schedules = [
@@ -793,11 +833,15 @@ const STORAGE_KEY="yb_receipt_2026";
 let savedData={};
 
 try{
+
   savedData=JSON.parse(
     localStorage.getItem(STORAGE_KEY)
   ) || {};
+
 }catch(e){
+
   savedData={};
+
 }
 
 let attendance=new Set(
@@ -806,7 +850,6 @@ let attendance=new Set(
 
 let selectedColor=
   savedData.color || "#e7a9bd";
-
 
 const nickname=document.getElementById("nickname");
 
@@ -846,15 +889,16 @@ function save(){
 
 
 /* =================================
-   컬러 설정
+   영수증 배경 컬러 설정
    ================================= */
 
 function setColor(color){
 
   selectedColor=color;
 
-  document.documentElement.style
-    .setProperty("--accent",color);
+  const paper=document.getElementById("receiptPaper");
+
+  paper.style.backgroundColor=color;
 
   document.querySelectorAll(".color-btn")
     .forEach(btn=>{
@@ -870,6 +914,7 @@ function setColor(color){
 
 }
 
+
 document.querySelectorAll(".color-btn")
 .forEach(btn=>{
 
@@ -880,8 +925,6 @@ document.querySelectorAll(".color-btn")
   });
 
 });
-
-setColor(selectedColor);
 
 
 /* =================================
@@ -1004,6 +1047,7 @@ function renderSchedules(){
 
   }
 
+
   /* 체크 이벤트 */
 
   document.querySelectorAll(".visit-check")
@@ -1026,6 +1070,7 @@ function renderSchedules(){
         }
 
         save();
+
         render();
 
       });
@@ -1077,6 +1122,7 @@ document.getElementById("selectAll")
   );
 
   save();
+
   render();
 
 });
@@ -1088,6 +1134,7 @@ document.getElementById("clearAll")
   attendance.clear();
 
   save();
+
   render();
 
 });
@@ -1096,6 +1143,25 @@ document.getElementById("clearAll")
 /* 닉네임 저장 */
 
 nickname.addEventListener("input",save);
+
+
+/* =================================
+   HTML 특수문자 처리
+   ================================= */
+
+function escapeHTML(value){
+
+  return String(value).replace(/[&<>"']/g,char=>({
+
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+
+  })[char]);
+
+}
 
 
 /* =================================
@@ -1109,7 +1175,7 @@ function makeReceipt(){
   );
 
   const nicknameText=
-    nickname.value.trim() || "MY FAN LIFE";
+  escapeHTML(nickname.value.trim());
 
   const receipt=document.getElementById("receiptPaper");
 
@@ -1133,6 +1199,7 @@ function makeReceipt(){
     if(c>mostCount){
 
       mostMonth=Number(m);
+
       mostCount=c;
 
     }
@@ -1144,17 +1211,17 @@ function makeReceipt(){
 
   let html=`
 
-    <div class="receipt-header">
+  <div class="receipt-header">
 
-      ==============================
+    ==============================
 
-      <div class="big">
-        YB YEARLY RECEIPT
-      </div>
+    <div class="big">
+      2026 YB RECAP
+    </div>
 
-      2026
+    ==============================
 
-      ==============================
+    ${nicknameText ? `
 
       <br><br>
 
@@ -1162,7 +1229,13 @@ function makeReceipt(){
         ${nicknameText}
       </div>
 
-      MY FAN LIFE REPORT
+    ` : ""}
+
+  </div>
+
+  <div class="receipt-line"></div>
+
+  <div class="receipt-info">
 
     </div>
 
@@ -1219,8 +1292,10 @@ function makeReceipt(){
     html+=`
 
       <div class="receipt-month">
+
         ${String(m).padStart(2,"0")} MONTH
         (${items.length} VISITS)
+
       </div>
 
     `;
@@ -1273,8 +1348,11 @@ function makeReceipt(){
     <div class="receipt-info">
 
       <div class="info-row">
+
         <strong>TOTAL VISITS</strong>
+
         <strong>${selected.length} TIMES</strong>
+
       </div>
 
     </div>
@@ -1304,10 +1382,16 @@ function makeReceipt(){
 
   receipt.innerHTML=html;
 
+  /* 기존에 선택한 배경색 유지 */
+
+  receipt.style.backgroundColor=selectedColor;
+
 }
 
 
-/* 발급 버튼 */
+/* =================================
+   발급 버튼
+   ================================= */
 
 document.getElementById("issueButton")
 .addEventListener("click",()=>{
@@ -1325,7 +1409,9 @@ document.getElementById("issueButton")
 });
 
 
-/* 돌아가기 */
+/* =================================
+   돌아가기
+   ================================= */
 
 document.getElementById("backButton")
 .addEventListener("click",()=>{
@@ -1363,7 +1449,9 @@ document.getElementById("saveButton")
     const canvas=await html2canvas(paper,{
 
       scale:3,
-      backgroundColor:"#ffffff",
+
+      backgroundColor:selectedColor,
+
       useCORS:true
 
     });
@@ -1389,7 +1477,15 @@ document.getElementById("saveButton")
 });
 
 
-/* 시작 */
+/* =================================
+   시작
+   ================================= */
+
+/* 저장된 색상 복원 */
+
+setColor(selectedColor);
+
+/* 통계 및 공연 목록 */
 
 render();
 
