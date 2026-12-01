@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 MY YB RECEIPT</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+  --accent:#e7a9bd;
+}
+
+body{
+  margin:0;
+  background:#f5f4f0;
+  color:#222;
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Segoe UI","Noto Sans KR",sans-serif;
+}
+
+button,input{font:inherit}
+
+header{
+  padding:22px;
+  border-bottom:1px solid #e5e3de;
+  background:#fff;
+  font-weight:900;
+  letter-spacing:-.5px;
+}
+
+header span{color:var(--accent)}
+
+main{
+  max-width:650px;
+  margin:auto;
+  padding:25px 20px 70px;
+}
+
+.hero{
+  padding:35px 0 30px;
+}
+
+.hero small{
+  color:#999;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.hero h1{
+  font-size:38px;
+  line-height:1.1;
+  letter-spacing:-2px;
+  margin:15px 0;
+}
+
+.hero h1 span{color:var(--accent)}
+
+.hero p{
+  color:#888;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* 프로필 */
+
+.profile{
+  background:white;
+  border:1px solid #e8e6e1;
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.label{
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.nickname{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  outline:none;
+  font-size:15px;
+}
+
+.nickname:focus{
+  border-color:var(--accent);
+}
+
+/* 컬러 */
+
+.colors{
+  display:flex;
+  gap:13px;
+  margin-top:18px;
+}
+
+.color-btn{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:3px solid white;
+  outline:1px solid #ddd;
+  cursor:pointer;
+}
+
+.color-btn.on{
+  outline:2px solid #333;
+}
+
+.color-btn:nth-child(1){background:#e7a9bd}
+.color-btn:nth-child(2){background:#a8cbb9}
+.color-btn:nth-child(3){background:#b9acd9}
+.color-btn:nth-child(4){background:#e6d29a}
+.color-btn:nth-child(5){background:#a9c9df}
+
+/* 통계 */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:25px;
+}
+
+.stat{
+  background:white;
+  border:1px solid #e8e6e1;
+  border-radius:12px;
+  padding:19px 8px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font-size:25px;
+  margin-bottom:7px;
+}
+
+.stat span{
+  color:#999;
+  font-size:11px;
+}
+
+/* 월별 통계 */
+
+.month-summary{
+  background:white;
+  border:1px solid #e8e6e1;
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:28px;
+}
+
+.section-label{
+  font-size:16px;
+  font-weight:900;
+  margin:0 0 17px;
+}
+
+.month-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.month-box{
+  background:#f8f7f4;
+  border-radius:9px;
+  padding:12px 5px;
+  text-align:center;
+}
+
+.month-box span{
+  display:block;
+  color:#999;
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.month-box strong{
+  font-size:16px;
+}
+
+.month-box.active strong{
+  color:var(--accent);
+}
+
+/* 공연 목록 */
+
+.list-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.list-header h2{
+  font-size:22px;
+  margin:0;
+}
+
+.list-header span{
+  color:#999;
+  font-size:12px;
+}
+
+.control-buttons{
+  display:flex;
+  gap:8px;
+  margin-bottom:17px;
+}
+
+.control-buttons button{
+  flex:1;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:12px 5px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+/* 월별 구분 */
+
+.month-section{
+  margin-bottom:25px;
+}
+
+.month-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 3px;
+  border-bottom:2px solid #222;
+  margin-bottom:5px;
+}
+
+.month-title strong{
+  font-size:19px;
+}
+
+.month-title span{
+  font-size:12px;
+  color:#999;
+}
+
+/* 일정 */
+
+.schedule-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 9px;
+  border-bottom:1px solid #e8e6e1;
+  cursor:pointer;
+  background:white;
+}
+
+.schedule-row input{
+  appearance:none;
+  width:21px;
+  height:21px;
+  border:1.5px solid #ccc;
+  border-radius:5px;
+  flex:none;
+  cursor:pointer;
+}
+
+.schedule-row input:checked{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+
+.schedule-row input:checked::after{
+  content:"✓";
+  display:block;
+  color:white;
+  font-size:15px;
+  text-align:center;
+  line-height:19px;
+  font-weight:bold;
+}
+
+.schedule-date{
+  font-family:monospace;
+  font-size:13px;
+  color:#999;
+  width:48px;
+  flex:none;
+}
+
+.schedule-name{
+  font-size:14px;
+  line-height:1.5;
+  flex:1;
+}
+
+.schedule-row:has(input:checked) .schedule-name{
+  font-weight:700;
+}
+
+.schedule-row:has(input:checked) .schedule-date{
+  color:var(--accent);
+}
+
+/* 영수증 버튼 */
+
+.issue-button{
+  width:100%;
+  padding:19px;
+  border:0;
+  border-radius:12px;
+  background:#222;
+  color:white;
+  font-size:16px;
+  font-weight:800;
+  margin-top:15px;
+  cursor:pointer;
+}
+
+.issue-button:active{
+  opacity:.8;
+}
+
+/* 영수증 화면 */
+
+#receiptScreen{
+  display:none;
+}
+
+.receipt-top{
+  margin-bottom:22px;
+}
+
+.receipt-top h2{
+  font-size:25px;
+  margin:0 0 8px;
+}
+
+.receipt-top p{
+  color:#888;
+  font-size:13px;
+}
+
+/* 영수증 종이 */
+
+#receiptPaper{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  background:#fff;
+  color:#222;
+  padding:35px 25px;
+  font-family:"Courier New","Noto Sans KR",monospace;
+  box-shadow:0 5px 25px rgba(0,0,0,.07);
+  position:relative;
+  overflow:hidden;
+}
+
+.receipt-header{
+  text-align:center;
+  line-height:1.7;
+  font-size:13px;
+}
+
+.receipt-header .big{
+  font-size:21px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.receipt-accent{
+  color:var(--accent);
+  font-weight:bold;
+}
+
+.receipt-line{
+  border-top:1px dashed #999;
+  margin:23px 0;
+}
+
+.receipt-title{
+  text-align:center;
+  font-size:14px;
+  font-weight:bold;
+  letter-spacing:1px;
+  margin-bottom:20px;
+}
+
+.receipt-info{
+  font-size:12px;
+  line-height:2.2;
+}
+
+.receipt-info .info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.receipt-month{
+  font-size:13px;
+  font-weight:bold;
+  color:var(--accent);
+  margin:22px 0 10px;
+}
+
+.receipt-item{
+  display:flex;
+  gap:12px;
+  padding:9px 0;
+  font-size:11px;
+  line-height:1.6;
+  border-bottom:1px dotted #ddd;
+}
+
+.receipt-item .date{
+  width:43px;
+  flex:none;
+  color:#777;
+}
+
+.receipt-item .name{
+  flex:1;
+}
+
+.receipt-footer{
+  text-align:center;
+  font-size:12px;
+  line-height:2;
+}
+
+.receipt-thanks{
+  font-size:16px;
+  font-weight:bold;
+  color:var(--accent);
+  margin:28px 0;
+}
+
+/* 영수증 버튼 */
+
+.receipt-buttons{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.receipt-buttons button{
+  flex:1;
+  padding:16px 8px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  background:white;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.receipt-buttons .save{
+  background:#222;
+  color:white;
+  border-color:#222;
+}
+
+footer{
+  text-align:center;
+  color:#aaa;
+  font-size:11px;
+  padding:35px 10px;
+}
+
+@media(max-width:380px){
+  .hero h1{font-size:32px}
+  .month-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  2026 <span>MY YB</span> RECEIPT
+</header>
+
+<main>
+
+<!-- 메인 화면 -->
+
+<section id="mainScreen">
+
+  <div class="hero">
+    <small>MY 2026 FAN LIFE</small>
+
+    <h1>
+      MY YB<br>
+      <span>YEARLY RECEIPT.</span>
+    </h1>
+
+    <p>
+      2026년의 공연 기록을 모아<br>
+      나만의 연말 영수증을 만들어 보세요.
+    </p>
+  </div>
+
+  <!-- 닉네임 및 색상 -->
+
+  <div class="profile">
+
+    <div class="label">MY NICKNAME</div>
+
+    <input
+      id="nickname"
+      class="nickname"
+      placeholder="닉네임을 입력하세요"
+      maxlength="20"
+    >
+
+    <div class="label" style="margin-top:22px">
+      RECEIPT COLOR
+    </div>
+
+    <div class="colors">
+
+      <button class="color-btn on"
+        data-color="#e7a9bd"></button>
+
+      <button class="color-btn"
+        data-color="#a8cbb9"></button>
+
+      <button class="color-btn"
+        data-color="#b9acd9"></button>
+
+      <button class="color-btn"
+        data-color="#e6d29a"></button>
+
+      <button class="color-btn"
+        data-color="#a9c9df"></button>
+
+    </div>
+
+  </div>
+
+  <!-- 통계 -->
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong id="totalCount">0</strong>
+      <span>전체 일정</span>
+    </div>
+
+    <div class="stat">
+      <strong id="visitCount">0</strong>
+      <span>참석 공연</span>
+    </div>
+
+    <div class="stat">
+      <strong id="visitMonthCount">0</strong>
+      <span>방문 월</span>
+    </div>
+
+  </div>
+
+  <!-- 월별 방문 -->
+
+  <div class="month-summary">
+
+    <h3 class="section-label">
+      MONTHLY VISITS
+    </h3>
+
+    <div id="monthGrid" class="month-grid"></div>
+
+  </div>
+
+  <!-- 공연 목록 -->
+
+  <div class="list-header">
+
+    <h2>VISIT LIST</h2>
+
+    <span>2026.01 — 2026.12</span>
+
+  </div>
+
+  <div class="control-buttons">
+
+    <button id="selectAll">전체 선택</button>
+
+    <button id="clearAll">전체 해제</button>
+
+  </div>
+
+  <div id="scheduleList"></div>
+
+  <button
+    class="issue-button"
+    id="issueButton"
+  >
+    MY RECEIPT 발급하기 →
+  </button>
+
+</section>
+
+
+<!-- 영수증 화면 -->
+
+<section id="receiptScreen">
+
+  <div class="receipt-top">
+
+    <h2>YOUR RECEIPT.</h2>
+
+    <p>
+      2026년의 YB와 함께한 기록입니다.
+    </p>
+
+  </div>
+
+  <div id="receiptPaper">
+
+    <!-- JS 생성 -->
+
+  </div>
+
+  <div class="receipt-buttons">
+
+    <button id="backButton">
+      ← 돌아가기
+    </button>
+
+    <button class="save" id="saveButton">
+      PNG 저장 ↓
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  UNOFFICIAL YB FAN PROJECT · 2026
+</footer>
+
+
+<script>
+
+/* =================================
+   공연 데이터
+   날짜와 공연명만 사용
+   ================================= */
+
+const schedules = [
+
+  ["2026.01.03","YB REMASTERED 3.0 : Transcendent 강릉"],
+
+  ["2026.01.06","너트30 Festival 크라잉넛 with YB"],
+
+  ["2026.01.10","YB REMASTERED 3.0 : Odyssey 원주"],
+  ["2026.01.11","YB REMASTERED 3.0 : Odyssey 원주"],
+
+  ["2026.01.17","YB REMASTERED 3.0 : Transcendent 포항"],
+  ["2026.01.18","YB REMASTERED 3.0 : Transcendent 포항"],
+
+  ["2026.01.24","YB REMASTERED 3.0 : Transcendent 대전"],
+  ["2026.01.25","YB REMASTERED 3.0 : Transcendent 대전"],
+
+  ["2026.01.31","YB REMASTERED 3.0 : Odyssey 의정부"],
+
+  ["2026.02.01","YB REMASTERED 3.0 : Odyssey 의정부"],
+
+  ["2026.02.07","YB REMASTERED 3.0 : Odyssey 청주"],
+  ["2026.02.08","YB REMASTERED 3.0 : Odyssey 청주"],
+
+  ["2026.02.21","YB REMASTERED 3.0 : Transcendent 광주"],
+  ["2026.02.22","YB REMASTERED 3.0 : Transcendent 광주"],
+
+  ["2026.02.28","YB REMASTERED 3.0 : Odyssey 천안"],
+
+  ["2026.03.01","YB REMASTERED 3.0 : Odyssey 천안"],
+
+  ["2026.03.07","YB REMASTERED 3.0 : Odyssey 인천"],
+  ["2026.03.08","YB REMASTERED 3.0 : Odyssey 인천"],
+
+  ["2026.03.13","YB REMASTERED 3.0 : Odyssey 용인"],
+  ["2026.03.14","YB REMASTERED 3.0 : Odyssey 용인"],
+
+  ["2026.03.21","YB REMASTERED 3.0 : Odyssey 전주"],
+  ["2026.03.22","YB REMASTERED 3.0 : Odyssey 전주"],
+
+  ["2026.03.28","YB REMASTERED 3.0 : Odyssey 울산"],
+  ["2026.03.29","YB REMASTERED 3.0 : Odyssey 울산"],
+
+  ["2026.04.18","YB MASTERED 3.1 : THE FINAL"],
+  ["2026.04.19","YB MASTERED 3.1 : THE FINAL"],
+
+  ["2026.05.01","담양 대나무축제 개막식"],
+  ["2026.05.03","아산 성웅 이순신 축제"],
+  ["2026.05.04","함양 천령문화제"],
+  ["2026.05.06","호서대학교 축제"],
+  ["2026.05.09","대구 탑밴드 경연대회"],
+  ["2026.05.11","부경대학교 축제"],
+  ["2026.05.13","강남대학교 축제"],
+  ["2026.05.14","수원대학교 축제"],
+  ["2026.05.15","서강대학교 축제"],
+  ["2026.05.16","Run to Roar"],
+  ["2026.05.19","국민대학교 축제"],
+  ["2026.05.20","경기대학교 축제"],
+  ["2026.05.21","아주대학교 축제"],
+  ["2026.05.22","괴산 빨간맛 페스티벌"],
+  ["2026.05.23","청남대 재즈토닉"],
+  ["2026.05.26","동국대학교 축제"],
+  ["2026.05.27","경희대학교 축제"],
+  ["2026.05.28","연세대학교 축제"],
+  ["2026.05.29","한양대학교 축제"],
+  ["2026.05.31","곡성 장미축제 폐막 공연"],
+
+  ["2026.06.01","국립순천대학교 축제"],
+  ["2026.06.04","Your Not Alone 더브릿지 10주년 콘서트 (윤도현)"],
+  ["2026.06.13","수원 화성 헤리티지 콘서트"],
+  ["2026.06.25","박태희의 음악일기 (윤허안)"],
+
+  ["2026.07.03","2026 삼다콘서트 (윤허안)"],
+  ["2026.07.04","강정마을 생태축제 Feat. 성난고래의 노래 환경콘서트 (윤허안)"],
+  ["2026.07.25","삼척 비치 썸 페스티벌"],
+
+  ["2026.08.07","SoundPlanet BOOST in 보령"],
+  ["2026.08.08","설봉산 별빛축제"],
+  ["2026.08.14","공주 야밤 맥주축제"],
+  ["2026.08.15","2026 815런 (윤도현)"],
+  ["2026.08.16","JUMF"],
+  ["2026.08.22","송도맥주축제"],
+  ["2026.08.28","제4회 장항 맥문동 꽃축제 (윤허안)"],
+  ["2026.08.29","의성 썸머 뮤직 페스타"],
+
+  ["2026.09.03","천안 K-컬처박람회"],
+  ["2026.09.05","SoundPlanet FESTIVAL"],
+  ["2026.09.09","성결대학교 축제"],
+  ["2026.09.10","단국대학교 축제"],
+  ["2026.09.11","블루웨이브 뮤직 페스티벌"],
+  ["2026.09.12","2026 함께, 약속 환경 콘서트"],
+  ["2026.09.13","동두천 락페스티벌"],
+  ["2026.09.16","중앙대학교 축제"],
+  ["2026.09.17","안녕?여름, 안녕?가을 계룡 축제"],
+  ["2026.09.19","2026 우리 모모콘"],
+  ["2026.09.20","과천 공연예술축제"],
+  ["2026.09.22","명지대학교 축제"],
+  ["2026.09.29","성공회대학교 축제"],
+  ["2026.09.30","경희대학교 축제"],
+
+  ["2026.10.01","성균관대학교 축제"],
+  ["2026.10.04","XMF 2026"],
+  ["2026.10.06","전남대학교 축제"],
+  ["2026.10.07","광주 추억의 충장축제"],
+  ["2026.10.09","2026 GHOST Festival"],
+  ["2026.10.11","장성 황룡강 가을꽃축제"],
+  ["2026.10.15","영동난계국악축제 (윤허안)"],
+  ["2026.10.17","NOL Festival"],
+  ["2026.10.24","안동 Run&Music Festival"],
+  ["2026.10.28","백석대학교 축제"],
+  ["2026.10.29","목원대학교 축제"],
+
+  ["2026.10.31","MBC 대학가요제"],
+
+  ["2026.11.04","동신대학교 축제"],
+  ["2026.11.07","김제 새만금 희망콘서트"],
+  ["2026.11.12","대구대학교 축제"],
+  ["2026.11.14","거제 오션하모니"],
+  ["2026.11.21","KT 위즈 팬페스티벌"],
+  ["2026.11.24","중소기업융합대전"],
+
+  ["2026.12.05","윤도현 첫 팬미팅 Lobby55"],
+  ["2026.12.19","Hero Rock Festival"]
+
+];
+
+
+/* =================================
+   저장 데이터
+   ================================= */
+
+const STORAGE_KEY="yb_receipt_2026";
+
+let savedData={};
+
+try{
+  savedData=JSON.parse(
+    localStorage.getItem(STORAGE_KEY)
+  ) || {};
+}catch(e){
+  savedData={};
+}
+
+let attendance=new Set(
+  savedData.attendance || []
+);
+
+let selectedColor=
+  savedData.color || "#e7a9bd";
+
+
+const nickname=document.getElementById("nickname");
+
+nickname.value=savedData.nickname || "";
+
+
+/* 날짜 정렬 */
+
+schedules.sort((a,b)=>
+  a[0].localeCompare(b[0])
+);
+
+
+/* ID */
+
+function getKey(x){
+  return x[0]+"|"+x[1];
+}
+
+
+/* 저장 */
+
+function save(){
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+
+      nickname:nickname.value,
+      color:selectedColor,
+      attendance:[...attendance]
+
+    })
+  );
+
+}
+
+
+/* =================================
+   컬러 설정
+   ================================= */
+
+function setColor(color){
+
+  selectedColor=color;
+
+  document.documentElement.style
+    .setProperty("--accent",color);
+
+  document.querySelectorAll(".color-btn")
+    .forEach(btn=>{
+
+      btn.classList.toggle(
+        "on",
+        btn.dataset.color===color
+      );
+
+    });
+
+  save();
+
+}
+
+document.querySelectorAll(".color-btn")
+.forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    setColor(btn.dataset.color);
+
+  });
+
+});
+
+setColor(selectedColor);
+
+
+/* =================================
+   월별 통계
+   ================================= */
+
+function getMonthVisits(month){
+
+  return schedules.filter(x=>
+    Number(x[0].slice(5,7))===month
+    &&
+    attendance.has(getKey(x))
+  ).length;
+
+}
+
+
+function renderMonthStats(){
+
+  const grid=document.getElementById("monthGrid");
+
+  grid.innerHTML="";
+
+  for(let m=1;m<=12;m++){
+
+    const count=getMonthVisits(m);
+
+    grid.innerHTML+=`
+
+      <div class="month-box ${count>0?"active":""}">
+
+        <span>${m}월</span>
+
+        <strong>${count}회</strong>
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+/* =================================
+   공연 목록
+   ================================= */
+
+function renderSchedules(){
+
+  const container=
+    document.getElementById("scheduleList");
+
+  container.innerHTML="";
+
+  for(let m=1;m<=12;m++){
+
+    const items=schedules.filter(x=>
+      Number(x[0].slice(5,7))===m
+    );
+
+    if(items.length===0)continue;
+
+    const visited=items.filter(x=>
+      attendance.has(getKey(x))
+    ).length;
+
+    let html=`
+
+      <div class="month-section">
+
+        <div class="month-title">
+
+          <strong>${String(m).padStart(2,"0")} MONTH</strong>
+
+          <span>
+            ${visited} / ${items.length} VISITS
+          </span>
+
+        </div>
+
+    `;
+
+    items.forEach(x=>{
+
+      const key=getKey(x);
+
+      const checked=attendance.has(key);
+
+      const day=x[0].slice(8,10);
+
+      html+=`
+
+        <label class="schedule-row">
+
+          <input
+            type="checkbox"
+            class="visit-check"
+            data-key="${encodeURIComponent(key)}"
+            ${checked?"checked":""}
+          >
+
+          <span class="schedule-date">
+            ${String(m).padStart(2,"0")}.${day}
+          </span>
+
+          <span class="schedule-name">
+            ${x[1]}
+          </span>
+
+        </label>
+
+      `;
+
+    });
+
+    html+="</div>";
+
+    container.innerHTML+=html;
+
+  }
+
+  /* 체크 이벤트 */
+
+  document.querySelectorAll(".visit-check")
+    .forEach(input=>{
+
+      input.addEventListener("change",()=>{
+
+        const key=decodeURIComponent(
+          input.dataset.key
+        );
+
+        if(input.checked){
+
+          attendance.add(key);
+
+        }else{
+
+          attendance.delete(key);
+
+        }
+
+        save();
+        render();
+
+      });
+
+    });
+
+}
+
+
+/* =================================
+   전체 통계
+   ================================= */
+
+function render(){
+
+  document.getElementById("totalCount")
+    .innerText=schedules.length;
+
+  document.getElementById("visitCount")
+    .innerText=attendance.size;
+
+  const activeMonths=new Set(
+
+    schedules
+      .filter(x=>attendance.has(getKey(x)))
+      .map(x=>x[0].slice(5,7))
+
+  );
+
+  document.getElementById("visitMonthCount")
+    .innerText=activeMonths.size;
+
+  renderMonthStats();
+
+  renderSchedules();
+
+}
+
+
+/* =================================
+   전체 선택 / 해제
+   ================================= */
+
+document.getElementById("selectAll")
+.addEventListener("click",()=>{
+
+  attendance=new Set(
+    schedules.map(x=>getKey(x))
+  );
+
+  save();
+  render();
+
+});
+
+
+document.getElementById("clearAll")
+.addEventListener("click",()=>{
+
+  attendance.clear();
+
+  save();
+  render();
+
+});
+
+
+/* 닉네임 저장 */
+
+nickname.addEventListener("input",save);
+
+
+/* =================================
+   영수증 발급
+   ================================= */
+
+function makeReceipt(){
+
+  const selected=schedules.filter(x=>
+    attendance.has(getKey(x))
+  );
+
+  const nicknameText=
+    nickname.value.trim() || "MY FAN LIFE";
+
+  const receipt=document.getElementById("receiptPaper");
+
+  /* 최다 방문 월 */
+
+  const monthCounts={};
+
+  selected.forEach(x=>{
+
+    const month=x[0].slice(5,7);
+
+    monthCounts[month]=(monthCounts[month]||0)+1;
+
+  });
+
+  let mostMonth="-";
+  let mostCount=0;
+
+  Object.entries(monthCounts).forEach(([m,c])=>{
+
+    if(c>mostCount){
+
+      mostMonth=Number(m);
+      mostCount=c;
+
+    }
+
+  });
+
+
+  /* 영수증 시작 */
+
+  let html=`
+
+    <div class="receipt-header">
+
+      ==============================
+
+      <div class="big">
+        YB YEARLY RECEIPT
+      </div>
+
+      2026
+
+      ==============================
+
+      <br><br>
+
+      <div class="receipt-accent">
+        ${nicknameText}
+      </div>
+
+      MY FAN LIFE REPORT
+
+    </div>
+
+    <div class="receipt-line"></div>
+
+    <div class="receipt-info">
+
+      <div class="info-row">
+        <span>전체 등록 일정</span>
+        <strong>${schedules.length}회</strong>
+      </div>
+
+      <div class="info-row">
+        <span>참석 공연</span>
+        <strong>${selected.length}회</strong>
+      </div>
+
+      <div class="info-row">
+        <span>방문 월</span>
+        <strong>${Object.keys(monthCounts).length}개월</strong>
+      </div>
+
+      <div class="info-row">
+        <span>최다 방문 월</span>
+        <strong>${mostMonth==="-"?"-":mostMonth+"월"}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>최다 방문 횟수</span>
+        <strong>${mostCount}회</strong>
+      </div>
+
+    </div>
+
+    <div class="receipt-line"></div>
+
+    <div class="receipt-title">
+      VISIT LIST
+    </div>
+
+  `;
+
+
+  /* 월별 공연 */
+
+  for(let m=1;m<=12;m++){
+
+    const items=selected.filter(x=>
+      Number(x[0].slice(5,7))===m
+    );
+
+    if(items.length===0)continue;
+
+    html+=`
+
+      <div class="receipt-month">
+        ${String(m).padStart(2,"0")} MONTH
+        (${items.length} VISITS)
+      </div>
+
+    `;
+
+    items.forEach(x=>{
+
+      html+=`
+
+        <div class="receipt-item">
+
+          <span class="date">
+            ${x[0].slice(5)}
+          </span>
+
+          <span class="name">
+            ${x[1]}
+          </span>
+
+        </div>
+
+      `;
+
+    });
+
+  }
+
+
+  if(selected.length===0){
+
+    html+=`
+
+      <div style="
+        text-align:center;
+        padding:30px 0;
+        font-size:12px;
+        color:#999;
+      ">
+        아직 체크한 공연이 없습니다.
+      </div>
+
+    `;
+
+  }
+
+
+  html+=`
+
+    <div class="receipt-line"></div>
+
+    <div class="receipt-info">
+
+      <div class="info-row">
+        <strong>TOTAL VISITS</strong>
+        <strong>${selected.length} TIMES</strong>
+      </div>
+
+    </div>
+
+    <div class="receipt-line"></div>
+
+    <div class="receipt-footer">
+
+      <div class="receipt-thanks">
+        THANK YOU, YB!
+      </div>
+
+      2026.01 — 2026.12
+
+      <br>
+
+      ==============================
+
+      <br><br>
+
+      UNOFFICIAL FAN RECEIPT
+
+    </div>
+
+  `;
+
+
+  receipt.innerHTML=html;
+
+}
+
+
+/* 발급 버튼 */
+
+document.getElementById("issueButton")
+.addEventListener("click",()=>{
+
+  makeReceipt();
+
+  document.getElementById("mainScreen")
+    .style.display="none";
+
+  document.getElementById("receiptScreen")
+    .style.display="block";
+
+  window.scrollTo(0,0);
+
+});
+
+
+/* 돌아가기 */
+
+document.getElementById("backButton")
+.addEventListener("click",()=>{
+
+  document.getElementById("receiptScreen")
+    .style.display="none";
+
+  document.getElementById("mainScreen")
+    .style.display="block";
+
+  window.scrollTo(0,0);
+
+});
+
+
+/* =================================
+   PNG 저장
+   ================================= */
+
+document.getElementById("saveButton")
+.addEventListener("click",async()=>{
+
+  const paper=document.getElementById("receiptPaper");
+
+  if(typeof html2canvas==="undefined"){
+
+    alert("PNG 저장 기능을 불러오지 못했습니다.");
+
+    return;
+
+  }
+
+  try{
+
+    const canvas=await html2canvas(paper,{
+
+      scale:3,
+      backgroundColor:"#ffffff",
+      useCORS:true
+
+    });
+
+    const link=document.createElement("a");
+
+    const name=
+      nickname.value.trim() || "MY_YB";
+
+    link.download=
+      `2026_${name}_YB_RECEIPT.png`;
+
+    link.href=canvas.toDataURL("image/png");
+
+    link.click();
+
+  }catch(e){
+
+    alert("이미지 저장에 실패했습니다.");
+
+  }
+
+});
+
+
+/* 시작 */
+
+render();
+
+</script>
+
+</body>
+</html>
