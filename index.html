@@ -7,6 +7,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 
@@ -278,7 +280,7 @@ main{
   color:var(--accent);
 }
 
-/* 영수증 버튼 */
+/* 발급 버튼 */
 
 .issue-button{
   width:100%;
@@ -317,102 +319,198 @@ main{
   font-size:13px;
 }
 
-/* 영수증 종이 */
+/* =================================
+   영수증 디자인
+   ================================= */
 
 #receiptPaper{
+
   width:100%;
   max-width:430px;
   margin:0 auto;
+
   background:#e7a9bd;
-  color:#222;
+
+  color:#111;
+
   padding:35px 25px;
-  font-family:"Courier New","Noto Sans KR",monospace;
+
+  font-family:"Nanum Gothic Coding",monospace;
+
   box-shadow:0 5px 25px rgba(0,0,0,.07);
+
   position:relative;
   overflow:hidden;
+
+  line-height:1.65;
+
 }
+
+/* 영수증 내부 글씨는 모두 검정색 */
+
+#receiptPaper,
+#receiptPaper *{
+  color:#111 !important;
+  font-family:"Nanum Gothic Coding",monospace !important;
+}
+
+/* 상단 타이틀 */
 
 .receipt-header{
   text-align:center;
   line-height:1.7;
-  font-size:13px;
+  font-size:12px;
 }
 
 .receipt-header .big{
-  font-size:21px;
-  font-weight:bold;
+  font-size:23px;
+  font-weight:700;
   letter-spacing:1px;
+  margin:12px 0;
 }
 
-.receipt-accent{
-  color:var(--accent);
-  font-weight:bold;
-}
+/* 구분선 */
 
 .receipt-line{
-  border-top:1px dashed #999;
-  margin:23px 0;
+  border-top:1px dashed #777;
+  margin:21px 0;
 }
 
-.receipt-title{
-  text-align:center;
-  font-size:14px;
-  font-weight:bold;
-  letter-spacing:1px;
-  margin-bottom:20px;
-}
+/* 날짜 / 이름 */
 
-.receipt-info{
+.receipt-meta{
   font-size:12px;
-  line-height:2.2;
+  line-height:2.3;
 }
 
-.receipt-info .info-row{
+.receipt-meta .meta-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.receipt-meta .meta-label{
+  flex:none;
+}
+
+.receipt-meta .meta-value{
+  text-align:right;
+  word-break:break-word;
+}
+
+/* 목록 제목 */
+
+.receipt-list-head{
+  display:grid;
+  grid-template-columns:35px 1fr 48px;
+  gap:8px;
+  font-size:12px;
+  padding:0 0 10px;
+  border-bottom:1px dashed #777;
+}
+
+.receipt-list-head span:last-child{
+  text-align:right;
+}
+
+/* 월별 구분 */
+
+.receipt-month{
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  margin:16px 0 9px;
+}
+
+/* 공연 목록 */
+
+.receipt-item{
+  display:grid;
+  grid-template-columns:35px minmax(0,1fr) 48px;
+  gap:8px;
+
+  padding:8px 0;
+
+  font-size:11px;
+  line-height:1.65;
+
+  border-bottom:1px dotted rgba(0,0,0,.2);
+
+  align-items:start;
+}
+
+.receipt-item .number{
+  white-space:nowrap;
+}
+
+.receipt-item .name{
+  word-break:break-word;
+}
+
+.receipt-item .date{
+  text-align:right;
+  white-space:nowrap;
+}
+
+/* 공연이 없을 때 */
+
+.receipt-empty{
+  text-align:center;
+  padding:30px 0;
+  font-size:12px;
+}
+
+/* TOTAL */
+
+.receipt-total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:21px;
+  font-weight:700;
+  margin:17px 0;
+}
+
+/* 추가 통계 */
+
+.receipt-summary{
+  font-size:12px;
+  line-height:2.3;
+}
+
+.receipt-summary .summary-row{
   display:flex;
   justify-content:space-between;
   gap:10px;
 }
 
-.receipt-month{
-  font-size:13px;
-  font-weight:bold;
-  color:var(--accent);
-  margin:22px 0 10px;
-}
-
-.receipt-item{
-  display:flex;
-  gap:12px;
-  padding:9px 0;
-  font-size:11px;
-  line-height:1.6;
-  border-bottom:1px dotted #999;
-}
-
-.receipt-item .date{
-  width:43px;
+.receipt-summary .summary-row span:first-child{
   flex:none;
-  color:#777;
 }
 
-.receipt-item .name{
-  flex:1;
+.receipt-summary .summary-row span:last-child{
+  text-align:right;
 }
+
+/* 하단 */
 
 .receipt-footer{
   text-align:center;
-  font-size:12px;
+  font-size:11px;
   line-height:2;
+  margin-top:20px;
 }
 
 .receipt-thanks{
-  font-size:16px;
-  font-weight:bold;
-  color:var(--accent);
-  margin:28px 0;
+  font-size:18px;
+  font-weight:700;
+  margin:25px 0 12px;
 }
 
-/* 영수증 배경 컬러 선택 */
+/* =================================
+   배경색 선택
+   ================================= */
 
 .receipt-color-panel{
   max-width:430px;
@@ -431,6 +529,7 @@ main{
   display:flex;
   gap:14px;
   align-items:center;
+  flex-wrap:wrap;
 }
 
 .color-btn{
@@ -452,8 +551,11 @@ main{
 .color-btn:nth-child(3){background:#b9acd9}
 .color-btn:nth-child(4){background:#e6d29a}
 .color-btn:nth-child(5){background:#a9c9df}
+.color-btn:nth-child(6){background:#ffffff}
 
-/* 영수증 버튼 */
+/* =================================
+   버튼
+   ================================= */
 
 .receipt-buttons{
   display:flex;
@@ -478,6 +580,8 @@ main{
   border-color:#222;
 }
 
+/* 푸터 */
+
 footer{
   text-align:center;
   color:#aaa;
@@ -500,6 +604,10 @@ footer{
   .color-btn{
     width:31px;
     height:31px;
+  }
+
+  #receiptPaper{
+    padding:30px 18px;
   }
 
 }
@@ -531,8 +639,6 @@ footer{
     </p>
 
   </div>
-
-  <!-- 닉네임 -->
 
   <div class="profile">
 
@@ -600,11 +706,8 @@ footer{
 
   <div id="scheduleList"></div>
 
-  <button
-    class="issue-button"
-    id="issueButton"
-  >
-    MY RECEIPT 발급하기 →
+  <button class="issue-button" id="issueButton">
+    2026 YB RECAP 발급하기 →
   </button>
 
 </section>
@@ -626,8 +729,7 @@ footer{
 
   <div id="receiptPaper"></div>
 
-
-  <!-- 영수증 배경색 변경 -->
+  <!-- 배경색 변경 -->
 
   <div class="receipt-color-panel">
 
@@ -637,40 +739,33 @@ footer{
 
     <div class="colors">
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#e7a9bd"
-        aria-label="핑크"
-      ></button>
+        aria-label="핑크"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#a8cbb9"
-        aria-label="민트"
-      ></button>
+        aria-label="민트"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#b9acd9"
-        aria-label="라벤더"
-      ></button>
+        aria-label="라벤더"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#e6d29a"
-        aria-label="옐로"
-      ></button>
+        aria-label="옐로"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#a9c9df"
-        aria-label="블루"
-      ></button>
+        aria-label="블루"></button>
+
+      <button class="color-btn"
+        data-color="#ffffff"
+        aria-label="화이트"></button>
 
     </div>
 
   </div>
-
 
   <div class="receipt-buttons">
 
@@ -889,7 +984,7 @@ function save(){
 
 
 /* =================================
-   영수증 배경 컬러 설정
+   영수증 배경 컬러
    ================================= */
 
 function setColor(color){
@@ -1048,8 +1143,6 @@ function renderSchedules(){
   }
 
 
-  /* 체크 이벤트 */
-
   document.querySelectorAll(".visit-check")
     .forEach(input=>{
 
@@ -1165,6 +1258,34 @@ function escapeHTML(value){
 
 
 /* =================================
+   발급 날짜 및 시간
+   ================================= */
+
+function getIssuedAt(){
+
+  const parts=new Intl.DateTimeFormat(
+    "en-CA",
+    {
+      timeZone:"Asia/Seoul",
+      year:"numeric",
+      month:"2-digit",
+      day:"2-digit",
+      hour:"2-digit",
+      minute:"2-digit",
+      hourCycle:"h23"
+    }
+  ).formatToParts(new Date());
+
+  const p=Object.fromEntries(
+    parts.map(x=>[x.type,x.value])
+  );
+
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+
+}
+
+
+/* =================================
    영수증 발급
    ================================= */
 
@@ -1175,11 +1296,16 @@ function makeReceipt(){
   );
 
   const nicknameText=
-  escapeHTML(nickname.value.trim());
+    escapeHTML(nickname.value.trim() || "GUEST");
 
   const receipt=document.getElementById("receiptPaper");
 
-  /* 최다 방문 월 */
+  /* 발급 시간 */
+
+  const issuedAt=getIssuedAt();
+
+
+  /* 월별 방문 통계 */
 
   const monthCounts={};
 
@@ -1190,6 +1316,9 @@ function makeReceipt(){
     monthCounts[month]=(monthCounts[month]||0)+1;
 
   });
+
+
+  /* 최다 방문 월 */
 
   let mostMonth="-";
   let mostCount=0;
@@ -1207,79 +1336,74 @@ function makeReceipt(){
   });
 
 
-  /* 영수증 시작 */
+  /* 함께한 달 */
+
+  const activeMonths=Object.keys(monthCounts).length;
+
+
+  /* 첫 공연 / 마지막 공연 */
+
+  const firstVisit=
+    selected.length>0
+    ? selected[0][0].slice(5)
+    : "-";
+
+  const lastVisit=
+    selected.length>0
+    ? selected[selected.length-1][0].slice(5)
+    : "-";
+
+
+  /* =================================
+     영수증 상단
+     ================================= */
 
   let html=`
 
-  <div class="receipt-header">
+    <div class="receipt-header">
 
-    ==============================
-
-    <div class="big">
-      2026 YB RECAP
-    </div>
-
-    ==============================
-
-    ${nicknameText ? `
-
-      <br><br>
-
-      <div class="receipt-accent">
-        ${nicknameText}
-      </div>
-
-    ` : ""}
-
-  </div>
-
-  <div class="receipt-line"></div>
-
-  <div class="receipt-info">
-
-    </div>
-
-    <div class="receipt-line"></div>
-
-    <div class="receipt-info">
-
-      <div class="info-row">
-        <span>전체 등록 일정</span>
-        <strong>${schedules.length}회</strong>
-      </div>
-
-      <div class="info-row">
-        <span>참석 공연</span>
-        <strong>${selected.length}회</strong>
-      </div>
-
-      <div class="info-row">
-        <span>방문 월</span>
-        <strong>${Object.keys(monthCounts).length}개월</strong>
-      </div>
-
-      <div class="info-row">
-        <span>최다 방문 월</span>
-        <strong>${mostMonth==="-"?"-":mostMonth+"월"}</strong>
-      </div>
-
-      <div class="info-row">
-        <span>최다 방문 횟수</span>
-        <strong>${mostCount}회</strong>
+      <div class="big">
+        2026 YB RECAP
       </div>
 
     </div>
 
     <div class="receipt-line"></div>
 
-    <div class="receipt-title">
-      VISIT LIST
+    <div class="receipt-meta">
+
+      <div class="meta-row">
+        <span class="meta-label">DATE</span>
+        <span class="meta-value">${issuedAt}</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-label">NAME</span>
+        <span class="meta-value">${nicknameText}</span>
+      </div>
+
+    </div>
+
+    <div class="receipt-line"></div>
+
+    <div class="receipt-list-head">
+
+      <span>NO</span>
+
+      <span>ITEM</span>
+
+      <span>DATE</span>
+
     </div>
 
   `;
 
 
-  /* 월별 공연 */
+  /* =================================
+     월별 공연 목록
+     ================================= */
+
+  let itemNumber=0;
 
   for(let m=1;m<=12;m++){
 
@@ -1292,26 +1416,29 @@ function makeReceipt(){
     html+=`
 
       <div class="receipt-month">
-
-        ${String(m).padStart(2,"0")} MONTH
-        (${items.length} VISITS)
-
+        ··· ${m}월 ···
       </div>
 
     `;
 
     items.forEach(x=>{
 
+      itemNumber++;
+
       html+=`
 
         <div class="receipt-item">
 
-          <span class="date">
-            ${x[0].slice(5)}
+          <span class="number">
+            ${String(itemNumber).padStart(2,"0")}
           </span>
 
           <span class="name">
-            ${x[1]}
+            ${escapeHTML(x[1])}
+          </span>
+
+          <span class="date">
+            ${x[0].slice(5)}
           </span>
 
         </div>
@@ -1323,16 +1450,13 @@ function makeReceipt(){
   }
 
 
+  /* 선택한 공연이 없는 경우 */
+
   if(selected.length===0){
 
     html+=`
 
-      <div style="
-        text-align:center;
-        padding:30px 0;
-        font-size:12px;
-        color:#999;
-      ">
+      <div class="receipt-empty">
         아직 체크한 공연이 없습니다.
       </div>
 
@@ -1341,18 +1465,44 @@ function makeReceipt(){
   }
 
 
+  /* =================================
+     TOTAL
+     ================================= */
+
   html+=`
 
     <div class="receipt-line"></div>
 
-    <div class="receipt-info">
+    <div class="receipt-total">
 
-      <div class="info-row">
+      <strong>TOTAL</strong>
 
-        <strong>TOTAL VISITS</strong>
+      <strong>${selected.length} SHOWS</strong>
 
-        <strong>${selected.length} TIMES</strong>
+    </div>
 
+    <div class="receipt-summary">
+
+      <div class="summary-row">
+        <span>첫 번째 공연</span>
+        <span>${firstVisit}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>마지막 공연</span>
+        <span>${lastVisit}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>함께한 달</span>
+        <span>${activeMonths} / 12개월</span>
+      </div>
+
+      <div class="summary-row">
+        <span>가장 많이 만난 달</span>
+        <span>
+          ${mostMonth==="-"?"-":mostMonth+"월 ("+mostCount+"회)"}
+        </span>
       </div>
 
     </div>
@@ -1381,8 +1531,6 @@ function makeReceipt(){
 
 
   receipt.innerHTML=html;
-
-  /* 기존에 선택한 배경색 유지 */
 
   receipt.style.backgroundColor=selectedColor;
 
@@ -1452,7 +1600,9 @@ document.getElementById("saveButton")
 
       backgroundColor:selectedColor,
 
-      useCORS:true
+      useCORS:true,
+
+      windowWidth:document.documentElement.clientWidth
 
     });
 
