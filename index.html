@@ -33,8 +33,6 @@ button,input{
   font:inherit;
 }
 
-/* HEADER */
-
 header{
   padding:22px;
   border-bottom:1px solid #e5e3de;
@@ -122,8 +120,8 @@ main{
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
   margin-bottom:25px;
 }
 
@@ -367,106 +365,42 @@ main{
 
   margin:0 auto;
 
-  background:#f8e6ec;
-  color:#222;
+  background:transparent;
 
-  padding:55px 30px 45px;
+  color:#111;
+
+  padding:56px 30px 48px;
 
   font-family:'Noto Sans KR',sans-serif;
 
   position:relative;
-  overflow:hidden;
 
-  /* 얕은 상하단 찢김 효과 */
+  overflow:visible;
 
-  clip-path:polygon(
+  isolation:isolate;
 
-    0 4px,
-    2.5% 0,
-    5% 4px,
-    7.5% 0,
-    10% 4px,
-    12.5% 0,
-    15% 4px,
-    17.5% 0,
-    20% 4px,
-    22.5% 0,
-    25% 4px,
-    27.5% 0,
-    30% 4px,
-    32.5% 0,
-    35% 4px,
-    37.5% 0,
-    40% 4px,
-    42.5% 0,
-    45% 4px,
-    47.5% 0,
-    50% 4px,
-    52.5% 0,
-    55% 4px,
-    57.5% 0,
-    60% 4px,
-    62.5% 0,
-    65% 4px,
-    67.5% 0,
-    70% 4px,
-    72.5% 0,
-    75% 4px,
-    77.5% 0,
-    80% 4px,
-    82.5% 0,
-    85% 4px,
-    87.5% 0,
-    90% 4px,
-    92.5% 0,
-    95% 4px,
-    97.5% 0,
-    100% 4px,
+}
 
-    100% calc(100% - 4px),
 
-    97.5% 100%,
-    95% calc(100% - 4px),
-    92.5% 100%,
-    90% calc(100% - 4px),
-    87.5% 100%,
-    85% calc(100% - 4px),
-    82.5% 100%,
-    80% calc(100% - 4px),
-    77.5% 100%,
-    75% calc(100% - 4px),
-    72.5% 100%,
-    70% calc(100% - 4px),
-    67.5% 100%,
-    65% calc(100% - 4px),
-    62.5% 100%,
-    60% calc(100% - 4px),
-    57.5% 100%,
-    55% calc(100% - 4px),
-    52.5% 100%,
-    50% calc(100% - 4px),
-    47.5% 100%,
-    45% calc(100% - 4px),
-    42.5% 100%,
-    40% calc(100% - 4px),
-    37.5% 100%,
-    35% calc(100% - 4px),
-    32.5% 100%,
-    30% calc(100% - 4px),
-    27.5% 100%,
-    25% calc(100% - 4px),
-    22.5% 100%,
-    20% calc(100% - 4px),
-    17.5% 100%,
-    15% calc(100% - 4px),
-    12.5% 100%,
-    10% calc(100% - 4px),
-    7.5% 100%,
-    5% calc(100% - 4px),
-    2.5% 100%,
-    0 calc(100% - 4px)
+/* SVG 찢김 배경 */
 
-  );
+.receipt-shape{
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  display:block;
+
+  z-index:0;
+
+  pointer-events:none;
+
+  overflow:visible;
 
   filter:drop-shadow(0 5px 15px rgba(0,0,0,.07));
 
@@ -481,13 +415,13 @@ main{
 
   position:absolute;
 
-  top:30px;
-  bottom:30px;
+  top:36px;
+  bottom:36px;
 
   left:18px;
   right:18px;
 
-  border:1px solid #333;
+  border:1px solid #222;
 
   pointer-events:none;
 
@@ -496,12 +430,12 @@ main{
 }
 
 
-/* 영수증 글씨 */
+/* 모든 영수증 글씨 검정색 */
 
 #receiptPaper,
 #receiptPaper *{
 
-  color:#222 !important;
+  color:#111 !important;
 
 }
 
@@ -511,7 +445,19 @@ main{
 #receiptPaper > *{
 
   position:relative;
+
   z-index:2;
+
+}
+
+
+/* SVG는 가장 뒤에 배치 */
+
+#receiptPaper > .receipt-shape{
+
+  position:absolute;
+
+  z-index:0;
 
 }
 
@@ -523,7 +469,8 @@ main{
 .receipt-brand{
 
   text-align:center;
-  margin-bottom:38px;
+
+  margin-bottom:50px;
 
 }
 
@@ -531,23 +478,24 @@ main{
 
   display:block;
 
-  width:105px;
-  height:90px;
+  width:110px;
+  height:100px;
 
   object-fit:contain;
 
-  margin:0 auto 15px;
+  margin:0 auto 22px;
 
 }
 
 .receipt-main-title{
 
-  font-size:25px;
-  font-weight:800;
+  font-size:29px;
 
-  letter-spacing:.5px;
+  font-weight:900;
 
-  margin-bottom:9px;
+  letter-spacing:1px;
+
+  margin-bottom:12px;
 
   line-height:1.3;
 
@@ -555,10 +503,11 @@ main{
 
 .receipt-subtitle{
 
-  font-size:10px;
-  font-weight:600;
+  font-size:13px;
 
-  letter-spacing:2.5px;
+  font-weight:700;
+
+  letter-spacing:3px;
 
 }
 
@@ -567,9 +516,9 @@ main{
 
 .receipt-line{
 
-  border-top:1px dashed #888;
+  border-top:1px dashed #777;
 
-  margin:23px 0;
+  margin:30px 0;
 
 }
 
@@ -580,17 +529,20 @@ main{
 
 .receipt-info{
 
-  font-size:12px;
-  font-weight:400;
+  font-size:14px;
 
-  line-height:2.7;
+  font-weight:500;
+
+  line-height:2.8;
 
 }
 
 .info-row{
 
   display:flex;
+
   justify-content:space-between;
+
   align-items:center;
 
   gap:10px;
@@ -600,16 +552,15 @@ main{
 .info-row span{
 
   font-weight:600;
-  flex:none;
 
-  letter-spacing:.5px;
+  flex:none;
 
 }
 
 .info-row strong{
 
-  font-size:12px;
-  font-weight:500;
+  font-weight:700;
+
   text-align:right;
 
   font-variant-numeric:tabular-nums;
@@ -627,16 +578,17 @@ main{
 
   display:grid;
 
-  grid-template-columns:32px minmax(0,1fr) 52px;
+  grid-template-columns:40px minmax(0,1fr) 58px;
 
-  gap:7px;
+  gap:8px;
 
-  font-size:11px;
-  font-weight:700;
+  font-size:14px;
 
-  padding:10px 0;
+  font-weight:800;
 
-  border-bottom:1px dashed #888;
+  padding:12px 0;
+
+  border-bottom:1px dashed #777;
 
 }
 
@@ -651,13 +603,13 @@ main{
 
   text-align:center;
 
-  font-size:12px;
+  font-size:15px;
 
-  font-weight:700;
+  font-weight:800;
 
-  letter-spacing:2px;
+  letter-spacing:3px;
 
-  margin:30px 0 14px;
+  margin:38px 0 20px;
 
 }
 
@@ -666,25 +618,25 @@ main{
 
   display:grid;
 
-  grid-template-columns:32px minmax(0,1fr) 52px;
+  grid-template-columns:40px minmax(0,1fr) 58px;
 
-  gap:7px;
+  gap:8px;
 
   align-items:start;
 
-  padding:11px 0;
+  padding:15px 0;
 
-  border-bottom:1px dotted #bbb;
+  border-bottom:1px dotted #aaa;
 
-  font-size:11px;
+  font-size:13px;
 
-  line-height:1.7;
+  line-height:1.8;
 
 }
 
 .receipt-item .number{
 
-  font-weight:500;
+  font-weight:600;
 
   font-variant-numeric:tabular-nums;
 
@@ -692,7 +644,7 @@ main{
 
 .receipt-item .name{
 
-  font-weight:400;
+  font-weight:500;
 
   overflow-wrap:anywhere;
 
@@ -704,7 +656,7 @@ main{
 
   text-align:right;
 
-  font-weight:500;
+  font-weight:600;
 
   font-variant-numeric:tabular-nums;
 
@@ -717,9 +669,9 @@ main{
 
   text-align:center;
 
-  padding:30px 0;
+  padding:35px 0;
 
-  font-size:11px;
+  font-size:13px;
 
 }
 
@@ -736,19 +688,19 @@ main{
 
   align-items:center;
 
-  font-size:18px;
+  font-size:22px;
 
-  font-weight:800;
+  font-weight:900;
 
-  margin:22px 0 13px;
+  margin:25px 0 15px;
 
 }
 
 .receipt-total strong{
 
-  font-size:18px;
+  font-size:22px;
 
-  font-weight:800;
+  font-weight:900;
 
 }
 
@@ -759,12 +711,13 @@ main{
 
 .receipt-summary{
 
-  margin-top:22px;
+  margin-top:25px;
 
-  padding:13px 0;
+  padding:15px 0;
 
-  border-top:1px dashed #888;
-  border-bottom:1px dashed #888;
+  border-top:1px dashed #777;
+
+  border-bottom:1px dashed #777;
 
 }
 
@@ -778,21 +731,21 @@ main{
 
   gap:10px;
 
-  font-size:11px;
+  font-size:13px;
 
-  line-height:2.5;
+  line-height:2.6;
 
 }
 
 .receipt-summary-row span{
 
-  font-weight:400;
+  font-weight:500;
 
 }
 
 .receipt-summary-row strong{
 
-  font-weight:600;
+  font-weight:700;
 
   text-align:right;
 
@@ -807,13 +760,13 @@ main{
 
   text-align:center;
 
-  padding-top:28px;
+  padding-top:35px;
 
-  font-size:10px;
+  font-size:12px;
 
   line-height:2;
 
-  font-weight:400;
+  font-weight:500;
 
 }
 
@@ -822,10 +775,11 @@ main{
 
 .receipt-barcode{
 
-  width:180px;
-  height:43px;
+  width:190px;
 
-  margin:23px auto 7px;
+  height:48px;
+
+  margin:25px auto 8px;
 
   background:repeating-linear-gradient(
     90deg,
@@ -853,25 +807,27 @@ main{
 
   font-family:Arial,sans-serif;
 
-  font-size:9px;
+  font-size:10px;
 
-  letter-spacing:3px;
+  letter-spacing:4px;
 
   text-align:center;
 
-  margin-bottom:5px;
+  margin-bottom:10px;
+
+  color:#222;
 
 }
 
 .receipt-thanks{
 
-  font-size:17px;
+  font-size:20px;
 
-  font-weight:800;
+  font-weight:900;
 
-  letter-spacing:.5px;
+  letter-spacing:1px;
 
-  margin:12px 0 12px;
+  margin:15px 0 20px;
 
 }
 
@@ -1047,20 +1003,20 @@ footer{
   }
 
   #receiptPaper{
-    padding:50px 25px 40px;
+    padding:52px 25px 42px;
   }
 
   .receipt-main-title{
-    font-size:23px;
+    font-size:25px;
   }
 
   .receipt-item{
-    font-size:10px;
-    grid-template-columns:28px minmax(0,1fr) 48px;
+    font-size:12px;
+    grid-template-columns:32px minmax(0,1fr) 52px;
   }
 
   .receipt-list-head{
-    grid-template-columns:28px minmax(0,1fr) 48px;
+    grid-template-columns:32px minmax(0,1fr) 52px;
   }
 
 }
@@ -1124,6 +1080,11 @@ footer{
   <!-- 통계 -->
 
   <div class="stats">
+
+    <div class="stat">
+      <strong id="totalCount">0</strong>
+      <span>전체 일정</span>
+    </div>
 
     <div class="stat">
       <strong id="visitCount">0</strong>
@@ -1217,29 +1178,41 @@ footer{
 
     <div class="colors">
 
-      <button class="color-btn"
+      <button
+        class="color-btn"
         data-color="#f8e6ec"
-        aria-label="파스텔 핑크"></button>
+        aria-label="파스텔 핑크"
+      ></button>
 
-      <button class="color-btn"
+      <button
+        class="color-btn"
         data-color="#e7f1e9"
-        aria-label="파스텔 민트"></button>
+        aria-label="파스텔 민트"
+      ></button>
 
-      <button class="color-btn"
+      <button
+        class="color-btn"
         data-color="#eee9f7"
-        aria-label="파스텔 라벤더"></button>
+        aria-label="파스텔 라벤더"
+      ></button>
 
-      <button class="color-btn"
+      <button
+        class="color-btn"
         data-color="#faf3df"
-        aria-label="파스텔 옐로"></button>
+        aria-label="파스텔 옐로"
+      ></button>
 
-      <button class="color-btn"
+      <button
+        class="color-btn"
         data-color="#e7f0f7"
-        aria-label="파스텔 블루"></button>
+        aria-label="파스텔 블루"
+      ></button>
 
-      <button class="color-btn"
+      <button
+        class="color-btn"
         data-color="#ffffff"
-        aria-label="화이트"></button>
+        aria-label="화이트"
+      ></button>
 
     </div>
 
@@ -1417,12 +1390,14 @@ try{
 }
 
 
+/* 기존 체크 기록 유지 */
+
 let attendance=new Set(
   savedData.attendance || []
 );
 
 
-/* 기존 색상 변환 */
+/* 기존 색상 → 파스텔 색상 변환 */
 
 const colorMigration={
 
@@ -1441,12 +1416,14 @@ let selectedColor=
 
 
 const availableColors=[
+
   "#f8e6ec",
   "#e7f1e9",
   "#eee9f7",
   "#faf3df",
   "#e7f0f7",
   "#ffffff"
+
 ];
 
 if(!availableColors.includes(selectedColor)){
@@ -1496,6 +1473,128 @@ function save(){
 
 
 /* =========================
+   SVG 찢김 효과 생성
+   ========================= */
+
+function applyReceiptShape(){
+
+  const paper=document.getElementById("receiptPaper");
+
+  const width=Math.round(paper.getBoundingClientRect().width);
+
+  const height=Math.ceil(paper.getBoundingClientRect().height);
+
+  if(!width || !height)return;
+
+
+  const depth=7;
+
+  const step=width/40;
+
+
+  /*
+     상단 찢김
+     깊이 7px
+  */
+
+  let path=`M 0 ${depth}`;
+
+
+  for(
+    let x=step,i=1;
+    x<width;
+    x+=step,i++
+  ){
+
+    const y=(i%2===1)?0:depth;
+
+    path+=` L ${x.toFixed(2)} ${y}`;
+
+  }
+
+
+  /*
+     오른쪽 모서리
+  */
+
+  path+=` L ${width} ${depth}`;
+
+  path+=` L ${width} ${height-depth}`;
+
+
+  /*
+     하단 찢김
+     상단과 반대 방향
+  */
+
+  for(
+    let x=width-step,i=1;
+    x>0;
+    x-=step,i++
+  ){
+
+    const y=(i%2===1)?height:height-depth;
+
+    path+=` L ${x.toFixed(2)} ${y}`;
+
+  }
+
+
+  path+=` L 0 ${height-depth} Z`;
+
+
+  /*
+     SVG 생성
+  */
+
+  let svg=paper.querySelector(".receipt-shape");
+
+
+  if(!svg){
+
+    svg=document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+
+    svg.classList.add("receipt-shape");
+
+    svg.setAttribute("preserveAspectRatio","none");
+
+    svg.setAttribute("aria-hidden","true");
+
+    paper.insertBefore(svg,paper.firstChild);
+
+  }
+
+
+  svg.setAttribute(
+    "viewBox",
+    `0 0 ${width} ${height}`
+  );
+
+  svg.setAttribute("width",width);
+
+  svg.setAttribute("height",height);
+
+
+  /*
+     현재 선택한 파스텔 컬러 적용
+  */
+
+  svg.innerHTML=`
+
+    <path
+      d="${path}"
+      fill="${selectedColor}"
+    />
+
+  `;
+
+}
+
+
+/* =========================
    색상 변경
    ========================= */
 
@@ -1505,7 +1604,15 @@ function setColor(color){
 
   const paper=document.getElementById("receiptPaper");
 
-  paper.style.backgroundColor=color;
+  paper.dataset.paperColor=color;
+
+
+  /*
+     SVG 배경색 갱신
+  */
+
+  applyReceiptShape();
+
 
   document.querySelectorAll(".color-btn")
     .forEach(btn=>{
@@ -1516,6 +1623,7 @@ function setColor(color){
       );
 
     });
+
 
   save();
 
@@ -1722,6 +1830,9 @@ function renderSchedules(){
 
 function render(){
 
+  document.getElementById("totalCount")
+    .innerText=schedules.length;
+
   document.getElementById("visitCount")
     .innerText=attendance.size;
 
@@ -1795,9 +1906,9 @@ function getCurrentDateTime(){
 
   return (
 
-    now.getFullYear()+"."+
+    now.getFullYear()+"-"+
 
-    pad(now.getMonth()+1)+"."+
+    pad(now.getMonth()+1)+"-"+
 
     pad(now.getDate())+" "+
 
@@ -1890,6 +2001,8 @@ function makeReceipt(){
 
   let html=`
 
+    <!-- 로고 및 타이틀 -->
+
     <div class="receipt-brand">
 
       <img
@@ -1913,7 +2026,7 @@ function makeReceipt(){
     <div class="receipt-line"></div>
 
 
-    <!-- DATE / NAME -->
+    <!-- 날짜 및 이름 -->
 
     <div class="receipt-info">
 
@@ -1929,7 +2042,7 @@ function makeReceipt(){
 
         <span>NAME</span>
 
-        <strong>(${nicknameText || "-"})</strong>
+        <strong>${nicknameText || "-"}</strong>
 
       </div>
 
@@ -1954,7 +2067,9 @@ function makeReceipt(){
   `;
 
 
-  /* 월별 공연 목록 */
+  /* =========================
+     월별 공연 목록
+     ========================= */
 
   let number=0;
 
@@ -2016,7 +2131,7 @@ function makeReceipt(){
   }
 
 
-  /* 공연 없음 */
+  /* 참석 공연이 없는 경우 */
 
   if(selected.length===0){
 
@@ -2033,7 +2148,9 @@ function makeReceipt(){
   }
 
 
-  /* TOTAL LIVE */
+  /* =========================
+     TOTAL LIVE
+     ========================= */
 
   html+=`
 
@@ -2112,9 +2229,18 @@ function makeReceipt(){
   receipt.innerHTML=html;
 
 
-  /* 배경색 유지 */
+  /*
+     배경색 적용
+     SVG 찢김 효과 생성
+  */
 
-  receipt.style.backgroundColor=selectedColor;
+  receipt.dataset.paperColor=selectedColor;
+
+  requestAnimationFrame(()=>{
+
+    applyReceiptShape();
+
+  });
 
 }
 
@@ -2158,6 +2284,28 @@ document.getElementById("backButton")
 
 
 /* =========================
+   화면 크기 변경 시
+   SVG 찢김 재생성
+   ========================= */
+
+window.addEventListener("resize",()=>{
+
+  const screen=document.getElementById("receiptScreen");
+
+  if(screen.style.display!=="none"){
+
+    requestAnimationFrame(()=>{
+
+      applyReceiptShape();
+
+    });
+
+  }
+
+});
+
+
+/* =========================
    PNG 저장
    ========================= */
 
@@ -2176,18 +2324,67 @@ document.getElementById("saveButton")
 
   try{
 
+    /*
+       폰트 로딩 대기
+    */
+
+    if(document.fonts && document.fonts.ready){
+
+      await document.fonts.ready;
+
+    }
+
+
+    /*
+       레이아웃 안정화
+    */
+
+    await new Promise(resolve=>{
+
+      requestAnimationFrame(()=>{
+
+        requestAnimationFrame(resolve);
+
+      });
+
+    });
+
+
+    /*
+       PNG 저장 직전
+       SVG 찢김 효과 다시 생성
+    */
+
+    applyReceiptShape();
+
+
+    /*
+       이미지 변환
+    */
+
     const canvas=await html2canvas(paper,{
 
       scale:3,
 
-      backgroundColor:selectedColor,
+      /*
+         바깥 부분 투명 처리
+         찢김 모양 그대로 저장
+      */
+
+      backgroundColor:null,
 
       useCORS:true,
+
+      allowTaint:false,
 
       logging:false
 
     });
 
+
+    /*
+       파일 저장
+    */
 
     const link=document.createElement("a");
 
