@@ -33,6 +33,8 @@ button,input{
   font:inherit;
 }
 
+/* HEADER */
+
 header{
   padding:22px;
   border-bottom:1px solid #e5e3de;
@@ -77,12 +79,13 @@ main{
   font-size:14px;
   line-height:1.8;
 }
-  .hero-note{
+
+.hero-note{
   margin-top:8px;
   color:#aaa;
   font-size:11px;
   line-height:1.5;
-  }
+}
 
 
 /* 프로필 */
@@ -119,8 +122,8 @@ main{
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
   margin-bottom:25px;
 }
 
@@ -365,103 +368,103 @@ main{
   margin:0 auto;
 
   background:#f8e6ec;
-  color:#111;
+  color:#222;
 
-  padding:56px 30px 48px;
+  padding:55px 30px 45px;
 
   font-family:'Noto Sans KR',sans-serif;
 
   position:relative;
   overflow:hidden;
 
-  /* 얕은 상하단 절취선 */
+  /* 얕은 상하단 찢김 효과 */
 
   clip-path:polygon(
 
-    0 7px,
+    0 4px,
     2.5% 0,
-    5% 7px,
+    5% 4px,
     7.5% 0,
-    10% 7px,
+    10% 4px,
     12.5% 0,
-    15% 7px,
+    15% 4px,
     17.5% 0,
-    20% 7px,
+    20% 4px,
     22.5% 0,
-    25% 7px,
+    25% 4px,
     27.5% 0,
-    30% 7px,
+    30% 4px,
     32.5% 0,
-    35% 7px,
+    35% 4px,
     37.5% 0,
-    40% 7px,
+    40% 4px,
     42.5% 0,
-    45% 7px,
+    45% 4px,
     47.5% 0,
-    50% 7px,
+    50% 4px,
     52.5% 0,
-    55% 7px,
+    55% 4px,
     57.5% 0,
-    60% 7px,
+    60% 4px,
     62.5% 0,
-    65% 7px,
+    65% 4px,
     67.5% 0,
-    70% 7px,
+    70% 4px,
     72.5% 0,
-    75% 7px,
+    75% 4px,
     77.5% 0,
-    80% 7px,
+    80% 4px,
     82.5% 0,
-    85% 7px,
+    85% 4px,
     87.5% 0,
-    90% 7px,
+    90% 4px,
     92.5% 0,
-    95% 7px,
+    95% 4px,
     97.5% 0,
-    100% 7px,
+    100% 4px,
 
-    100% calc(100% - 7px),
+    100% calc(100% - 4px),
 
     97.5% 100%,
-    95% calc(100% - 7px),
+    95% calc(100% - 4px),
     92.5% 100%,
-    90% calc(100% - 7px),
+    90% calc(100% - 4px),
     87.5% 100%,
-    85% calc(100% - 7px),
+    85% calc(100% - 4px),
     82.5% 100%,
-    80% calc(100% - 7px),
+    80% calc(100% - 4px),
     77.5% 100%,
-    75% calc(100% - 7px),
+    75% calc(100% - 4px),
     72.5% 100%,
-    70% calc(100% - 7px),
+    70% calc(100% - 4px),
     67.5% 100%,
-    65% calc(100% - 7px),
+    65% calc(100% - 4px),
     62.5% 100%,
-    60% calc(100% - 7px),
+    60% calc(100% - 4px),
     57.5% 100%,
-    55% calc(100% - 7px),
+    55% calc(100% - 4px),
     52.5% 100%,
-    50% calc(100% - 7px),
+    50% calc(100% - 4px),
     47.5% 100%,
-    45% calc(100% - 7px),
+    45% calc(100% - 4px),
     42.5% 100%,
-    40% calc(100% - 7px),
+    40% calc(100% - 4px),
     37.5% 100%,
-    35% calc(100% - 7px),
+    35% calc(100% - 4px),
     32.5% 100%,
-    30% calc(100% - 7px),
+    30% calc(100% - 4px),
     27.5% 100%,
-    25% calc(100% - 7px),
+    25% calc(100% - 4px),
     22.5% 100%,
-    20% calc(100% - 7px),
+    20% calc(100% - 4px),
     17.5% 100%,
-    15% calc(100% - 7px),
+    15% calc(100% - 4px),
     12.5% 100%,
-    10% calc(100% - 7px),
+    10% calc(100% - 4px),
     7.5% 100%,
-    5% calc(100% - 7px),
+    5% calc(100% - 4px),
     2.5% 100%,
-    0 calc(100% - 7px)
+    0 calc(100% - 4px)
 
   );
 
@@ -478,13 +481,13 @@ main{
 
   position:absolute;
 
-  top:36px;
-  bottom:36px;
+  top:30px;
+  bottom:30px;
 
   left:18px;
   right:18px;
 
-  border:1px solid #222;
+  border:1px solid #333;
 
   pointer-events:none;
 
@@ -493,12 +496,12 @@ main{
 }
 
 
-/* 모든 영수증 글씨 검정색 */
+/* 영수증 글씨 */
 
 #receiptPaper,
 #receiptPaper *{
 
-  color:#111 !important;
+  color:#222 !important;
 
 }
 
@@ -520,7 +523,7 @@ main{
 .receipt-brand{
 
   text-align:center;
-  margin-bottom:50px;
+  margin-bottom:38px;
 
 }
 
@@ -528,23 +531,23 @@ main{
 
   display:block;
 
-  width:110px;
-  height:100px;
+  width:105px;
+  height:90px;
 
   object-fit:contain;
 
-  margin:0 auto 22px;
+  margin:0 auto 15px;
 
 }
 
 .receipt-main-title{
 
-  font-size:29px;
-  font-weight:900;
+  font-size:25px;
+  font-weight:800;
 
-  letter-spacing:1px;
+  letter-spacing:.5px;
 
-  margin-bottom:12px;
+  margin-bottom:9px;
 
   line-height:1.3;
 
@@ -552,10 +555,10 @@ main{
 
 .receipt-subtitle{
 
-  font-size:13px;
-  font-weight:700;
+  font-size:10px;
+  font-weight:600;
 
-  letter-spacing:3px;
+  letter-spacing:2.5px;
 
 }
 
@@ -564,9 +567,9 @@ main{
 
 .receipt-line{
 
-  border-top:1px dashed #777;
+  border-top:1px dashed #888;
 
-  margin:30px 0;
+  margin:23px 0;
 
 }
 
@@ -577,10 +580,10 @@ main{
 
 .receipt-info{
 
-  font-size:14px;
-  font-weight:500;
+  font-size:12px;
+  font-weight:400;
 
-  line-height:2.8;
+  line-height:2.7;
 
 }
 
@@ -599,11 +602,14 @@ main{
   font-weight:600;
   flex:none;
 
+  letter-spacing:.5px;
+
 }
 
 .info-row strong{
 
-  font-weight:700;
+  font-size:12px;
+  font-weight:500;
   text-align:right;
 
   font-variant-numeric:tabular-nums;
@@ -621,16 +627,16 @@ main{
 
   display:grid;
 
-  grid-template-columns:40px minmax(0,1fr) 58px;
+  grid-template-columns:32px minmax(0,1fr) 52px;
 
-  gap:8px;
+  gap:7px;
 
-  font-size:14px;
-  font-weight:800;
+  font-size:11px;
+  font-weight:700;
 
-  padding:12px 0;
+  padding:10px 0;
 
-  border-bottom:1px dashed #777;
+  border-bottom:1px dashed #888;
 
 }
 
@@ -645,13 +651,13 @@ main{
 
   text-align:center;
 
-  font-size:15px;
+  font-size:12px;
 
-  font-weight:800;
+  font-weight:700;
 
-  letter-spacing:3px;
+  letter-spacing:2px;
 
-  margin:38px 0 20px;
+  margin:30px 0 14px;
 
 }
 
@@ -660,25 +666,25 @@ main{
 
   display:grid;
 
-  grid-template-columns:40px minmax(0,1fr) 58px;
+  grid-template-columns:32px minmax(0,1fr) 52px;
 
-  gap:8px;
+  gap:7px;
 
   align-items:start;
 
-  padding:15px 0;
+  padding:11px 0;
 
-  border-bottom:1px dotted #aaa;
+  border-bottom:1px dotted #bbb;
 
-  font-size:13px;
+  font-size:11px;
 
-  line-height:1.8;
+  line-height:1.7;
 
 }
 
 .receipt-item .number{
 
-  font-weight:600;
+  font-weight:500;
 
   font-variant-numeric:tabular-nums;
 
@@ -686,7 +692,7 @@ main{
 
 .receipt-item .name{
 
-  font-weight:500;
+  font-weight:400;
 
   overflow-wrap:anywhere;
 
@@ -698,7 +704,7 @@ main{
 
   text-align:right;
 
-  font-weight:600;
+  font-weight:500;
 
   font-variant-numeric:tabular-nums;
 
@@ -711,9 +717,9 @@ main{
 
   text-align:center;
 
-  padding:35px 0;
+  padding:30px 0;
 
-  font-size:13px;
+  font-size:11px;
 
 }
 
@@ -730,19 +736,19 @@ main{
 
   align-items:center;
 
-  font-size:22px;
+  font-size:18px;
 
-  font-weight:900;
+  font-weight:800;
 
-  margin:25px 0 15px;
+  margin:22px 0 13px;
 
 }
 
 .receipt-total strong{
 
-  font-size:22px;
+  font-size:18px;
 
-  font-weight:900;
+  font-weight:800;
 
 }
 
@@ -753,12 +759,12 @@ main{
 
 .receipt-summary{
 
-  margin-top:25px;
+  margin-top:22px;
 
-  padding:15px 0;
+  padding:13px 0;
 
-  border-top:1px dashed #777;
-  border-bottom:1px dashed #777;
+  border-top:1px dashed #888;
+  border-bottom:1px dashed #888;
 
 }
 
@@ -772,21 +778,21 @@ main{
 
   gap:10px;
 
-  font-size:13px;
+  font-size:11px;
 
-  line-height:2.6;
+  line-height:2.5;
 
 }
 
 .receipt-summary-row span{
 
-  font-weight:500;
+  font-weight:400;
 
 }
 
 .receipt-summary-row strong{
 
-  font-weight:700;
+  font-weight:600;
 
   text-align:right;
 
@@ -801,21 +807,25 @@ main{
 
   text-align:center;
 
-  padding-top:35px;
+  padding-top:28px;
 
-  font-size:12px;
+  font-size:10px;
 
   line-height:2;
 
-  font-weight:500;
+  font-weight:400;
 
 }
-  /* 영수증 하단 바코드 */
+
+
+/* 바코드 */
 
 .receipt-barcode{
-  width:190px;
-  height:48px;
-  margin:25px auto 8px;
+
+  width:180px;
+  height:43px;
+
+  margin:23px auto 7px;
 
   background:repeating-linear-gradient(
     90deg,
@@ -836,26 +846,32 @@ main{
     transparent 15px,
     transparent 18px
   );
+
 }
 
 .receipt-barcode-number{
+
   font-family:Arial,sans-serif;
-  font-size:10px;
-  letter-spacing:4px;
+
+  font-size:9px;
+
+  letter-spacing:3px;
+
   text-align:center;
-  margin-bottom:10px;
-  color:#222;
+
+  margin-bottom:5px;
+
 }
 
 .receipt-thanks{
 
-  font-size:20px;
+  font-size:17px;
 
-  font-weight:900;
+  font-weight:800;
 
-  letter-spacing:1px;
+  letter-spacing:.5px;
 
-  margin:15px 0 20px;
+  margin:12px 0 12px;
 
 }
 
@@ -1031,20 +1047,20 @@ footer{
   }
 
   #receiptPaper{
-    padding:52px 25px 42px;
+    padding:50px 25px 40px;
   }
 
   .receipt-main-title{
-    font-size:25px;
+    font-size:23px;
   }
 
   .receipt-item{
-    font-size:12px;
-    grid-template-columns:32px minmax(0,1fr) 52px;
+    font-size:10px;
+    grid-template-columns:28px minmax(0,1fr) 48px;
   }
 
   .receipt-list-head{
-    grid-template-columns:32px minmax(0,1fr) 52px;
+    grid-template-columns:28px minmax(0,1fr) 48px;
   }
 
 }
@@ -1081,8 +1097,9 @@ footer{
       2026년의 공연 기록을 모아<br>
       나만의 연말 영수증을 만들어 보세요.
     </p>
+
     <div class="hero-note">
-  * 개인 공연 및 윤허안 공연 미포함
+      * 개인 공연 및 윤허안 공연 미포함
     </div>
 
   </div>
@@ -1107,11 +1124,6 @@ footer{
   <!-- 통계 -->
 
   <div class="stats">
-
-    <div class="stat">
-      <strong id="totalCount">0</strong>
-      <span>전체 일정</span>
-    </div>
 
     <div class="stat">
       <strong id="visitCount">0</strong>
@@ -1205,41 +1217,29 @@ footer{
 
     <div class="colors">
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#f8e6ec"
-        aria-label="파스텔 핑크"
-      ></button>
+        aria-label="파스텔 핑크"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#e7f1e9"
-        aria-label="파스텔 민트"
-      ></button>
+        aria-label="파스텔 민트"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#eee9f7"
-        aria-label="파스텔 라벤더"
-      ></button>
+        aria-label="파스텔 라벤더"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#faf3df"
-        aria-label="파스텔 옐로"
-      ></button>
+        aria-label="파스텔 옐로"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#e7f0f7"
-        aria-label="파스텔 블루"
-      ></button>
+        aria-label="파스텔 블루"></button>
 
-      <button
-        class="color-btn"
+      <button class="color-btn"
         data-color="#ffffff"
-        aria-label="화이트"
-      ></button>
+        aria-label="화이트"></button>
 
     </div>
 
@@ -1347,7 +1347,7 @@ const schedules = [
 
   ["2026.06.01","국립순천대학교 축제"],
   ["2026.06.13","수원 화성 헤리티지 콘서트"],
-  
+
   ["2026.07.25","삼척 비치 썸 페스티벌"],
 
   ["2026.08.07","SoundPlanet BOOST in 보령"],
@@ -1417,14 +1417,12 @@ try{
 }
 
 
-/* 기존 체크 기록 유지 */
-
 let attendance=new Set(
   savedData.attendance || []
 );
 
 
-/* 기존 색상 → 파스텔 색상 변환 */
+/* 기존 색상 변환 */
 
 const colorMigration={
 
@@ -1724,9 +1722,6 @@ function renderSchedules(){
 
 function render(){
 
-  document.getElementById("totalCount")
-    .innerText=schedules.length;
-
   document.getElementById("visitCount")
     .innerText=attendance.size;
 
@@ -1800,9 +1795,9 @@ function getCurrentDateTime(){
 
   return (
 
-    now.getFullYear()+"-"+
+    now.getFullYear()+"."+
 
-    pad(now.getMonth()+1)+"-"+
+    pad(now.getMonth()+1)+"."+
 
     pad(now.getDate())+" "+
 
@@ -1895,8 +1890,6 @@ function makeReceipt(){
 
   let html=`
 
-    <!-- 로고 및 타이틀 -->
-
     <div class="receipt-brand">
 
       <img
@@ -1920,7 +1913,7 @@ function makeReceipt(){
     <div class="receipt-line"></div>
 
 
-    <!-- 날짜 및 이름 -->
+    <!-- DATE / NAME -->
 
     <div class="receipt-info">
 
@@ -1936,7 +1929,7 @@ function makeReceipt(){
 
         <span>NAME</span>
 
-        <strong>${nicknameText || "-"}</strong>
+        <strong>(${nicknameText || "-"})</strong>
 
       </div>
 
@@ -1961,9 +1954,7 @@ function makeReceipt(){
   `;
 
 
-  /* =========================
-     월별 공연 목록
-     ========================= */
+  /* 월별 공연 목록 */
 
   let number=0;
 
@@ -2025,7 +2016,7 @@ function makeReceipt(){
   }
 
 
-  /* 참석 공연이 없는 경우 */
+  /* 공연 없음 */
 
   if(selected.length===0){
 
@@ -2042,9 +2033,7 @@ function makeReceipt(){
   }
 
 
-  /* =========================
-     TOTAL LIVE
-     ========================= */
+  /* TOTAL LIVE */
 
   html+=`
 
@@ -2103,23 +2092,19 @@ function makeReceipt(){
 
     <div class="receipt-footer">
 
-  <div class="receipt-thanks">
-    THANK YOU, YB!
-  </div>
+      <div class="receipt-thanks">
+        THANK YOU, YB!
+      </div>
 
-  2026.01 — 2026.12
+      2026.01 — 2026.12
 
-  <br><br>
+      <div class="receipt-barcode"></div>
 
-  UNOFFICIAL FAN RECEIPT
+      <div class="receipt-barcode-number">
+        2026 YB RECAP
+      </div>
 
-  <div class="receipt-barcode"></div>
-
-  <div class="receipt-barcode-number">
-    2026 YB RECAP
-  </div>
-
-</div>
+    </div>
 
   `;
 
