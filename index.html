@@ -476,25 +476,55 @@ main{
   padding-top:35px;
   font-size:10.5px;
   line-height:2;
+  width:100%;
 }
 
-/* SVG 바코드 */
+/* 바코드 중앙 정렬 */
+
+.receipt-barcode-wrap{
+  width:100%;
+  display:grid;
+  place-items:center;
+  margin:25px 0 8px;
+  padding:0;
+  position:relative;
+  left:0;
+  transform:none;
+}
 
 .receipt-barcode{
   display:block;
   width:190px;
+  min-width:190px;
+  max-width:190px;
   height:48px;
-  margin:25px auto 8px;
-  background:none;
-  overflow:visible;
+  margin:0;
+  padding:0;
+  position:relative;
+  left:0;
+  transform:none;
+  flex:none;
+
+  background:repeating-linear-gradient(
+    90deg,
+    #111 0px,#111 2px,
+    transparent 2px,transparent 4px,
+    #111 4px,#111 5px,
+    transparent 5px,transparent 8px,
+    #111 8px,#111 12px,
+    transparent 12px,transparent 14px
+  );
 }
 
 .receipt-barcode-number{
+  display:block;
+  width:100%;
   font-family:Arial,sans-serif;
   font-size:9px;
   letter-spacing:4px;
   text-align:center;
-  margin-bottom:10px;
+  margin:0 0 10px;
+  position:relative;
 }
 
 .receipt-thanks{
@@ -1103,46 +1133,6 @@ function applyReceiptShape(){
 }
 
 
-/* SVG 바코드 생성 */
-
-function makeBarcodeSVG(){
-
-  let x=3;
-  let seed=2026;
-  let bars="";
-
-  while(x<187){
-
-    seed=(seed*9301+49297)%233280;
-
-    const barWidth=1+(seed%4);
-
-    bars+=`
-      <rect
-        x="${x}"
-        y="0"
-        width="${barWidth}"
-        height="48"
-        fill="#111111"
-      />
-    `;
-
-    x+=barWidth+1+(seed%3);
-  }
-
-  return `
-    <svg
-      class="receipt-barcode"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 190 48"
-      preserveAspectRatio="none"
-    >
-      ${bars}
-    </svg>
-  `;
-}
-
-
 /* 색상 변경 */
 
 function setColor(color){
@@ -1363,7 +1353,7 @@ function getReceiptStats(){
 }
 
 
-/* 긴 영수증 발급 */
+/* 긴 영수증 생성 */
 
 function makeReceipt(){
 
@@ -1493,7 +1483,9 @@ function makeReceipt(){
 
       2026.01 — 2026.12
 
-      ${makeBarcodeSVG()}
+      <div class="receipt-barcode-wrap">
+        <div class="receipt-barcode"></div>
+      </div>
 
       <div class="receipt-barcode-number">
         2026 YB RECAP
@@ -1702,6 +1694,7 @@ async function savePNG(element,filename){
       });
     });
 
+    /* 저장 직전 영수증 크기와 바코드 위치 재계산 */
     applyTearShape(element);
 
     const canvas=await html2canvas(element,{
@@ -1710,7 +1703,43 @@ async function savePNG(element,filename){
       backgroundColor:null,
       useCORS:true,
       allowTaint:false,
-      logging:false
+      logging:false,
+      scrollX:0,
+      scrollY:0,
+
+      onclone:function(clonedDoc){
+
+        const clonedPaper=clonedDoc.getElementById(element.id);
+
+        if(!clonedPaper)return;
+
+        const barcode=clonedPaper.querySelector(".receipt-barcode");
+
+        const barcodeWrap=clonedPaper.querySelector(".receipt-barcode-wrap");
+
+        if(barcodeWrap){
+          barcodeWrap.style.display="grid";
+          barcodeWrap.style.gridTemplateColumns="1fr";
+          barcodeWrap.style.justifyItems="center";
+          barcodeWrap.style.width="100%";
+          barcodeWrap.style.marginLeft="0";
+          barcodeWrap.style.marginRight="0";
+          barcodeWrap.style.transform="none";
+        }
+
+        if(barcode){
+          barcode.style.display="block";
+          barcode.style.width="190px";
+          barcode.style.minWidth="190px";
+          barcode.style.maxWidth="190px";
+          barcode.style.height="48px";
+          barcode.style.margin="0 auto";
+          barcode.style.position="relative";
+          barcode.style.left="0";
+          barcode.style.transform="none";
+        }
+
+      }
 
     });
 
