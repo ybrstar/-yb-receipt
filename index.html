@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
 *{box-sizing:border-box}
 
 :root{--accent:#a9c9df}
@@ -476,44 +477,37 @@ main{
   padding-top:35px;
   font-size:10.5px;
   line-height:2;
-  width:100%;
 }
 
-/* 바코드 중앙 정렬 */
-
-.receipt-barcode-wrap{
-  width:100%;
-  display:grid;
-  place-items:center;
-  margin:25px 0 8px;
-  padding:0;
-  position:relative;
-  left:0;
-  transform:none;
+.receipt-thanks{
+  font-size:17px;
+  font-weight:900;
+  margin:15px 0 20px;
 }
+
+/* SVG 바코드 - PNG 저장 안정화 */
 
 .receipt-barcode{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  height:48px;
+  margin:25px auto 8px;
+  padding:0;
+  text-align:center;
+  line-height:0;
+  flex:none;
+}
+
+.receipt-barcode svg{
   display:block;
   width:190px;
+  height:48px;
   min-width:190px;
   max-width:190px;
-  height:48px;
-  margin:0;
-  padding:0;
-  position:relative;
-  left:0;
-  transform:none;
+  margin:0 auto;
   flex:none;
-
-  background:repeating-linear-gradient(
-    90deg,
-    #111 0px,#111 2px,
-    transparent 2px,transparent 4px,
-    #111 4px,#111 5px,
-    transparent 5px,transparent 8px,
-    #111 8px,#111 12px,
-    transparent 12px,transparent 14px
-  );
 }
 
 .receipt-barcode-number{
@@ -523,8 +517,8 @@ main{
   font-size:9px;
   letter-spacing:4px;
   text-align:center;
-  margin:0 0 10px;
-  position:relative;
+  margin:0 auto 10px;
+  line-height:1.5;
 }
 
 .receipt-thanks{
@@ -1353,7 +1347,65 @@ function getReceiptStats(){
 }
 
 
-/* 긴 영수증 생성 */
+/* SVG 바코드 생성 */
+
+function createBarcodeSVG(){
+
+  const widths=[
+    3,1,2,1,1,3,2,1,3,1,
+    2,2,1,3,1,1,2,1,4,1,
+    2,1,3,2,1,1,2,3,1,2,
+    1,3,2,1,2,1,3,1,1,2,
+    3,1,2,1,4,1,2,2,1,3,
+    1,2,1,3,2,1,1,2,3,1,
+    2,1,3,1,2,2,1,3,1,2
+  ];
+
+  let x=0;
+  let bar=true;
+  let index=0;
+  let rects="";
+
+  while(x<190){
+
+    const width=Math.min(
+      widths[index%widths.length],
+      190-x
+    );
+
+    if(bar){
+
+      rects+=`
+        <rect
+          x="${x}"
+          y="0"
+          width="${width}"
+          height="48"
+          fill="#111111"
+        />
+      `;
+    }
+
+    x+=width;
+    bar=!bar;
+    index++;
+  }
+
+  return `
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="190"
+      height="48"
+      viewBox="0 0 190 48"
+      preserveAspectRatio="none"
+    >
+      ${rects}
+    </svg>
+  `;
+}
+
+
+/* 기존 영수증 발급 */
 
 function makeReceipt(){
 
@@ -1483,8 +1535,8 @@ function makeReceipt(){
 
       2026.01 — 2026.12
 
-      <div class="receipt-barcode-wrap">
-        <div class="receipt-barcode"></div>
+      <div class="receipt-barcode">
+        ${createBarcodeSVG()}
       </div>
 
       <div class="receipt-barcode-number">
@@ -1694,7 +1746,6 @@ async function savePNG(element,filename){
       });
     });
 
-    /* 저장 직전 영수증 크기와 바코드 위치 재계산 */
     applyTearShape(element);
 
     const canvas=await html2canvas(element,{
@@ -1704,39 +1755,32 @@ async function savePNG(element,filename){
       useCORS:true,
       allowTaint:false,
       logging:false,
-      scrollX:0,
-      scrollY:0,
 
-      onclone:function(clonedDoc){
+      onclone:function(clonedDocument){
 
-        const clonedPaper=clonedDoc.getElementById(element.id);
-
-        if(!clonedPaper)return;
-
-        const barcode=clonedPaper.querySelector(".receipt-barcode");
-
-        const barcodeWrap=clonedPaper.querySelector(".receipt-barcode-wrap");
-
-        if(barcodeWrap){
-          barcodeWrap.style.display="grid";
-          barcodeWrap.style.gridTemplateColumns="1fr";
-          barcodeWrap.style.justifyItems="center";
-          barcodeWrap.style.width="100%";
-          barcodeWrap.style.marginLeft="0";
-          barcodeWrap.style.marginRight="0";
-          barcodeWrap.style.transform="none";
-        }
+        const barcode=clonedDocument.querySelector(
+          "#receiptPaper .receipt-barcode"
+        );
 
         if(barcode){
-          barcode.style.display="block";
-          barcode.style.width="190px";
-          barcode.style.minWidth="190px";
-          barcode.style.maxWidth="190px";
+
+          barcode.style.display="flex";
+          barcode.style.justifyContent="center";
+          barcode.style.alignItems="center";
+          barcode.style.width="100%";
           barcode.style.height="48px";
-          barcode.style.margin="0 auto";
-          barcode.style.position="relative";
-          barcode.style.left="0";
-          barcode.style.transform="none";
+          barcode.style.margin="25px auto 8px";
+          barcode.style.textAlign="center";
+
+          const svg=barcode.querySelector("svg");
+
+          if(svg){
+            svg.style.display="block";
+            svg.style.width="190px";
+            svg.style.height="48px";
+            svg.style.margin="0 auto";
+            svg.style.flex="none";
+          }
         }
 
       }
